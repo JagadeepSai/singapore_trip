@@ -339,7 +339,7 @@
     const zcount = {};
     byType.forEach((t) => { const z = zoneOf(placeById(t.p)); zcount[z] = (zcount[z] || 0) + 1; });
     const ZL = zoneList();
-    $('#zoneFilters').innerHTML = `<button type="button" class="chip-btn" data-zf="All" aria-pressed="${zf === 'All'}">All areas <span class="n">${byType.length}</span></button>` +
+    if ($('#zoneFilters')) $('#zoneFilters').innerHTML = `<button type="button" class="chip-btn" data-zf="All" aria-pressed="${zf === 'All'}">All areas <span class="n">${byType.length}</span></button>` +
       ZL.filter((z) => zcount[z.id]).map((z) => `<button type="button" class="chip-btn" data-zf="${z.id}" aria-pressed="${zf === z.id}"><span aria-hidden="true">${z.icon}</span>${esc(z.name.split(/[,&(]/)[0].trim())} <span class="n">${zcount[z.id]}</span></button>`).join('');
     const list = byType.filter((t) => zf === 'All' || zoneOf(placeById(t.p)) === zf);
     const byPlace = new Map();
@@ -1102,7 +1102,7 @@
   $('#stops').addEventListener('mouseleave', () => $$('.pin.hot').forEach((x) => x.classList.remove('hot')));
 
   /* ---------------- plan update offer ---------------- */
-  if (planUpdate) {
+  if (planUpdate && $('#updBar')) {
     $('#updBar').hidden = false;
     $('#updLoad').onclick = () => {
       commit(() => { st.plan = fresh().plan; st.base = D.planRev; });
