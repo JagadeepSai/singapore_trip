@@ -15,8 +15,10 @@ window.TRIP = (() => {
   const P = {
     hotel81: ['Hotel 81 Chinatown', 'Chinatown', 1.28465, 103.84410, 'Stay', 'Hotel 81 Chinatown, Singapore'],
     changi: ['Changi Airport Terminal 3', 'Changi', 1.35627, 103.98651, 'Other', 'Changi Airport Terminal 3, Singapore'],
+    changi2: ['Changi Airport T2 Arrival Hall', 'Changi', 1.35558, 103.98847, 'Other', 'Changi Airport Terminal 2 Arrival Hall, Singapore'],
     jewel: ['Jewel Changi Airport', 'Changi', 1.36021, 103.98976, 'BTS', 'Jewel Changi Airport, Singapore'],
     ctmarket: ['Chinatown Street Market & Pagoda St', 'Chinatown', 1.28324, 103.84462, 'Places', 'Pagoda Street, Singapore'],
+    smithst: ['Smith Street (Winter Solstice Festival)', 'Chinatown', 1.28249, 103.84391, 'Do', 'Smith Street, Chinatown, Singapore'],
     buddha: ['Buddha Tooth Relic Temple', 'Chinatown', 1.28152, 103.84424, 'Places', 'Buddha Tooth Relic Temple, Singapore'],
     maxwell: ['Maxwell Food Centre', 'Chinatown', 1.28034, 103.84477, 'Food', 'Maxwell Food Centre, Singapore'],
     amoy: ['Amoy Street Food Centre', 'Tanjong Pagar', 1.27943, 103.84680, 'Food', 'Amoy Street Food Centre, Singapore'],
@@ -87,12 +89,21 @@ window.TRIP = (() => {
   // Things. Times are 24h "HH:MM"; "25:00" means 1am the next day. Dates are YYYY-MM-DD.
   const T = [
     // Changi
-    { id: 'land', p: 'changi', n: 'Land and clear immigration', t: 'Other', d: 50, fx: '06:10', note: 'Your flight lands at 6:10am.' },
-    { id: 'kaya', p: 'changi', n: 'Kaya toast breakfast', t: 'Food', d: 30, cost: 'From S$2', note: 'Kopitiam (T2; T3 open 24 hrs; T4), Singapore Food Street (T3), Orchis Food Court and Food Gallery (T1), Cookhouse by Koufu (T2). Local meals from about S$3.50.' },
-    { id: 'ezlink', p: 'changi', n: 'BTS EZ-Link card (SimplyGo)', t: 'BTS', d: 15, from: '2026-12-08', book: 'Not booked', cost: 'Card price not given', where: 'Vending machines at Changi T2 & T3, or 13 MRT service counters', src: [S.crappy, S.purply2] },
+    { id: 'land', p: 'changi2', n: 'You land, clear immigration and get your bags', t: 'Other', d: 60, fx: '06:10', note: "Your flight lands at 6:10am. The ticket doesn't show the arrival terminal, so check the arrival screens, then head to the Terminal 2 Arrival Hall to meet everyone. Terminals 1–3 are linked by free Skytrains and walkways." },
+    { id: 'meet', p: 'changi2', n: 'Wait for everyone at the T2 Arrival Hall', t: 'Other', d: 30, fx: '07:45', cost: 'Free', note: "Your friends' flights land at 5:10am (the first) and 7:45am (the last, at Terminal 2). Allow about 30 minutes after 7:45am for immigration and bags, then have breakfast together and leave for Chinatown around 8:45am." },
+    { id: 'sim', p: 'changi2', n: 'Sort out data and cash', t: 'Other', d: 20, note: "Set up a travel eSIM before you fly, or buy a tourist SIM in the arrival hall. Most places take cards and contactless; keep a little cash for hawker stalls." },
+    { id: 'kaya', p: 'changi2', n: 'Kaya toast breakfast together', t: 'Food', d: 30, cost: 'From S$2', note: 'Kopitiam (T2; T3 open 24 hrs; T4), Singapore Food Street (T3), Orchis Food Court and Food Gallery (T1), Cookhouse by Koufu (T2). Local meals from about S$3.50.' },
+    { id: 'ezlink', p: 'changi2', n: 'BTS EZ-Link card (SimplyGo)', t: 'BTS', d: 15, from: '2026-12-08', book: 'Not booked', cost: 'Card price not given', where: 'Vending machines at Changi T2 & T3, or 13 MRT service counters', src: [S.crappy, S.purply2] },
     { id: 'checkin', p: 'changi', n: 'Check in for the flight home', t: 'Other', d: 60, fx: '17:00', where: 'Terminal 3' },
     { id: 'flight', p: 'changi', n: 'Flight home', t: 'Other', d: 30, fx: '20:00' },
+    { id: 'butterfly', p: 'changi', n: 'Butterfly Garden', t: 'Places', d: 30, cost: 'Free', where: 'T3 Transit, Levels 2 and 3 (after check-in and immigration)', note: 'The first butterfly garden in an airport, with a 6 m grotto waterfall. It is in the transit area, so go once you are through immigration on Wed 23.' },
+    { id: 'slide', p: 'changi', n: 'The Slide@T3', t: 'Do', d: 20, where: 'T3 Public, Level 1', note: "Singapore's tallest slide and the tallest slide in an airport, four storeys high. Check the entry conditions at the counter." },
     // Jewel
+    { id: 'vortex', p: 'jewel', n: 'HSBC Rain Vortex', t: 'Places', d: 20, cost: 'Free', where: 'Centre of Jewel; best seen from Levels 1–5 and Forest Valley', note: "The world's tallest indoor waterfall, falling 40 m from the dome's oculus. At night it lights up for the light and sound shows." },
+    { id: 'forestvalley', p: 'jewel', n: 'Shiseido Forest Valley', t: 'Places', d: 30, cost: 'Free', where: 'Levels 1–5 around the Rain Vortex', note: 'A terraced indoor garden with walking trails around the waterfall. Open around the clock.' },
+    { id: 'canopy', p: 'jewel', n: 'Canopy Park', t: 'Do', d: 90, cost: 'Ticket (each net, maze and slide is priced separately)', book: 'Not booked', where: 'Level 5', note: 'Gardens, Canopy Bridge, Walking Net, Bouncing Net, Hedge Maze, Mirror Maze and Discovery Slides on the top floor of Jewel.' },
+    { id: 'ces', p: 'jewel', n: 'Changi Experience Studio', t: 'Do', d: 60, cost: 'Ticket', where: 'Level 4', note: 'Interactive games and exhibits about how Changi Airport works.' },
+    { id: 'jewelxmas', p: 'jewel', n: 'Christmas at Jewel 2026', t: 'Places', d: 20, from: '2026-11-13', to: '2027-01-03', cost: 'Free', note: 'Christmas decorations across Jewel, including the UNIQLO Jewel Christmas Tree.' },
     { id: 'madang', p: 'jewel', n: 'ARMY MADANG', t: 'BTS', stamp: true, d: 90, op: '11:00', cl: '18:00', from: '2026-12-22', to: '2026-12-24', cost: 'Free', book: 'Not booked', where: 'Cloud9 Piazza, Level 5', note: 'Reservation required. Customisation, Samsung Galaxy (stamp rally), Photoism and Visa booths.', src: [S.purply, S.mothership, S.crappy] },
     { id: 'welcome', p: 'jewel', n: 'ARIRANG Welcome Experience photo spot', t: 'BTS', stamp: true, d: 20, op: '10:00', cl: '22:00', from: '2026-12-01', to: '2026-12-26', cost: 'Free', where: 'Level 4 North Lookout', note: 'BTS-themed media installations.', src: [S.bandwagon, S.seth] },
     { id: 'rainvortex', p: 'jewel', n: 'Rain Vortex Light & Music Showcase', t: 'BTS', d: 15, fx: '20:00', alt: '21:00', from: '2026-12-01', to: '2026-12-26', cost: 'Free', where: 'Watch from Forest Valley, Levels 1–4', note: 'Shows at 8pm and 9pm. One creator got there an hour early for the best spot.', src: [S.celin, S.bandwagon, S.seth] },
@@ -102,7 +113,8 @@ window.TRIP = (() => {
     { id: 'poke', p: 'jewel', n: 'PokéXciting!', t: 'Do', d: 20, to: '2027-01-03', src: [S.boss] },
     // Chinatown
     { id: 'ctown', p: 'ctmarket', n: 'Chinatown Street Market and Pagoda Street', t: 'Places', d: 75, cost: 'Free' },
-    { id: 'lion', p: 'ctmarket', n: 'Free lion dance', t: 'Do', d: 30, fx: '16:30', dates: ['2026-12-12', '2026-12-19'], cost: 'Free', note: 'Only on 12 and 19 Dec, right next to your hotel.', src: [S.mommy] },
+    { id: 'lion', p: 'smithst', n: 'Lion dance at the Winter Solstice Festival', t: 'Do', d: 30, fx: '13:00', dates: ['2026-12-19'], cost: 'Free', where: 'Festival stage, Smith Street', note: 'By the Singapore Chin Woo Athletic Association, 1–1:30pm, per the official festival page. (An Instagram post had said 4:30pm on Pagoda Street; the official schedule wins.)', src: [{ label: 'wintersolstice.chinatown.sg', url: 'https://wintersolstice.chinatown.sg/' }, S.mommy] },
+    { id: 'solstice', p: 'smithst', n: 'Winter Solstice Festival stage shows', t: 'Do', d: 60, op: '13:00', cl: '17:15', dates: ['2026-12-19'], cost: 'Free', note: 'Chinatown Business Association festival. 1pm lion dance, 1:45pm talk on winter solstice poetry, 2:30pm Beijing opera, 3:15pm talk on Chinese calligraphy, 4pm harmonica, 4:45pm Cantonese opera. Also a handmade pouch workshop and lantern riddles.', src: [{ label: 'wintersolstice.chinatown.sg', url: 'https://wintersolstice.chinatown.sg/' }] },
     { id: 'buddhavisit', p: 'buddha', n: 'Buddha Tooth Relic Temple', t: 'Places', d: 45, cost: 'Free' },
     { id: 'maxwelllunch', p: 'maxwell', n: 'Lunch at Maxwell Food Centre', t: 'Food', d: 50 },
     { id: 'spicywife', p: 'amoy', n: 'Spicy Wife Nasi Lemak', t: 'Food', d: 40, where: '#02-119', note: 'Nasi lemak. A short walk from Maxwell if you want a change.' },
@@ -232,15 +244,17 @@ window.TRIP = (() => {
   // Starting plan. Each stop is one place with one or more things; d = minutes at the stop.
   const plan = {
     '2026-12-19': { start: '06:10', stops: [
-      { p: 'changi', th: ['land', 'kaya', 'ezlink'], d: 105 },
+      { p: 'changi2', th: ['land', 'ezlink', 'sim'], d: 60 },
+      { p: 'changi2', th: ['meet'], d: 30 },
+      { p: 'changi2', th: ['kaya'], d: 30 },
       { p: 'hotel81', th: ['dropbags'], d: 15 },
-      { p: 'ctmarket', th: ['ctown'], d: 75 },
-      { p: 'buddha', th: ['buddhavisit'], d: 45 },
-      { p: 'maxwell', th: ['maxwelllunch'], d: 50 },
-      { p: 'amara', th: ['amarawall'], d: 20 },
-      { p: 'hotel81', th: ['rest'], d: 180 },
-      { p: 'ctmarket', th: ['lion'], d: 30 },
-      { p: 'gardens', th: ['cloudforest', 'borealis', 'supertrees'], d: 275 },
+      { p: 'ctmarket', th: ['ctown'], d: 55 },
+      { p: 'buddha', th: ['buddhavisit'], d: 35 },
+      { p: 'amara', th: ['amarawall'], d: 15 },
+      { p: 'maxwell', th: ['maxwelllunch'], d: 40 },
+      { p: 'smithst', th: ['lion'], d: 30 },
+      { p: 'hotel81', th: ['rest'], d: 170 },
+      { p: 'gardens', th: ['cloudforest', 'borealis', 'supertrees'], d: 310 },
       { p: 'helix', th: ['arired'], d: 30 },
       { p: 'esplanade', th: ['btsbench'], d: 20 },
       { p: 'merlion', th: ['merlionvisit'], d: 20 },
@@ -278,11 +292,162 @@ window.TRIP = (() => {
     ] },
     '2026-12-23': { start: '09:00', stops: [
       { p: 'hotel81', th: ['checkout'], d: 30 },
-      { p: 'jewel', th: ['madang', 'welcome', 'yu', 'starbucks', 'mahou', 'poke'], d: 360 },
+      { p: 'jewel', th: ['madang', 'welcome', 'vortex', 'forestvalley', 'yu', 'starbucks', 'mahou', 'poke'], d: 360 },
       { p: 'changi', th: ['checkin'], d: 60 },
+      { p: 'changi', th: ['butterfly'], d: 30 },
       { p: 'changi', th: ['flight'], d: 30 },
     ] },
   };
 
-  return { title: 'Singapore BTS trip', subtitle: '19–23 Dec 2026 · BTS THE CITY ARIRANG', hotel: 'hotel81', days, places, things: T, plan };
+  // ---------- Areas: groups for Things to do ----------
+  const zones = [
+    { id: 'airport', name: 'Changi Airport & Jewel', icon: '✈️', places: ['changi2', 'changi', 'jewel'] },
+    { id: 'chinatown', name: 'Chinatown & Tanjong Pagar', icon: '🏮', places: ['hotel81', 'ctmarket', 'smithst', 'buddha', 'maxwell', 'amoy', 'amara', 'myeong', 'jianbo', 'jixiang'] },
+    { id: 'marina', name: 'Marina Bay & CBD', icon: '🌉', places: ['gardens', 'helix', 'esplanade', 'merlion', 'laupasat', 'rafflespark', 'flyer', 'f1pit', 'msp', 'suntec'] },
+    { id: 'civic', name: 'Civic District, Clarke Quay & Bugis', icon: '🏛️', places: ['gallery', 'museum', 'acm', 'chijmes', 'raffleshotel', 'funan', 'cqcentral', 'zouk', 'mett', 'newbahru', 'parkview', 'citysquare', 'heapseng'] },
+    { id: 'sentosa', name: 'Sentosa & HarbourFront', icon: '🎢', places: ['vivocity', 'uss', 'oceanarium', 'rwcc', 'albatross', 'hpvisions', 'luge', 'sentosaline', 'siloso', 'sensoryscape', 'cbb', 'palawan', 'altitudex'] },
+    { id: 'kallang', name: 'Kallang (concert) & the east', icon: '🏟️', places: ['kallang', 'stadium', 'kfc', 'oldairport', 'nb', 'expo'] },
+    { id: 'orchard', name: 'Orchard Road', icon: '🛍️', places: ['ion', 'wisma', 'ngeeann', 'orchardcentral', 'orchardgateway', 'scape', 'botanic', 'adam'] },
+    { id: 'further', name: 'Further out', icon: '🌿', places: ['mandai', 'exploria', 'prata', 'kek', 'clementi', 'laiheng'] },
+    { id: 'anywhere', name: 'Islandwide & tips', icon: '📍', places: ['anywhere'] },
+  ];
+  zones.forEach((z) => z.places.forEach((pid) => { const pl = places.find((x) => x.id === pid); if (pl) pl.zone = z.id; }));
+
+  // ---------- Photos: Wikimedia Commons files (path under /commons/thumb/) ----------
+  const IMG = {
+    jewel: '5/5a/Jewel_Changi_Airport_13-11-2023%281%29.jpg', ctmarket: '0/08/Pagoda_Street_Chinatown_Singapore.jpg', buddha: 'e/e7/BTRTM_as_seen_from_Maxwell_MRT_entrance_%282025%29_-_img_05.jpg',
+    maxwell: 'e/e9/Maxwell_Food_Centre.jpg', amoy: 'f/f2/MND_Building%2C_Annexe_B%2C_Amoy_Street_Food_Centre%2C_Dec_05.JPG', gardens: '5/5d/Supertree_Grove%2C_Gardens_by_the_Bay%2C_Singapore_-_20120712-02.jpg',
+    helix: '5/50/Double-Helix-Bridge.jpg', esplanade: 'f/fa/The_Esplanade_%E2%80%93_Theatres_on_the_Bay.jpg', merlion: '8/81/Singapore_Merlion_BCT.jpg', laupasat: '5/5d/Lau_Pa_Sat_Singapore_2.jpg',
+    flyer: '7/79/Singapore_Flyer_20250903.jpg', msp: '3/3a/Marina_South_Pier_4.JPG', acm: '3/3d/Empress_Place_Building_2023-03-22.jpg', gallery: 'b/b3/Interior_of_the_National_Gallery_Singapore.jpg',
+    chijmes: 'f/ff/CHIJMES_3%2C_Jan_06.JPG', raffleshotel: '8/89/Wikimania_Singapore_2023_118.jpg', suntec: '7/72/Suntec_city.JPG', cqcentral: 'e/e1/1_clarke_quay_singapore_night_2014.jpg',
+    mett: '2/2f/Fort_Canning_Park_09-11-2023%281%29.jpg', stadium: 'c/ce/Singapore_Singapore-Sports-Hub-with-National-Stadium-01.jpg', kallang: 'c/ce/Singapore_Singapore-Sports-Hub-with-National-Stadium-01.jpg',
+    parkview: '1/10/Parkview_Square_and_Andaz_Hotel_buildings.jpg', citysquare: '4/41/City_Square_Mall_at_night%2C_Singapore%2C_December_2025.jpg', scape: 'f/f9/%2ASCAPE_Singapore.jpg',
+    orchardcentral: '7/72/Orchard_Central%2C_2011.jpg', orchardgateway: 'c/c2/The_Tube%2C_Orchard_Gateway%2C_Singapore_-_20161211-01.jpg', ion: 'b/ba/1_ion_orchard_road_singapore_2012.jpg',
+    wisma: 'a/aa/Wisma_Atria_building_2011.jpg', ngeeann: '1/1d/Ngee_Ann_City%2C_2009.jpg', botanic: '2/24/Symphony_Lake%2C_Singapore_Botanic_Gardens_-_20041025.jpg', vivocity: '8/87/VivoCity_Singapore_July_2026.jpg',
+    uss: '2/29/Universal_Studios_Singapore_Gate.jpg', rwcc: '3/3f/Resorts_World_Sentosa_viewed_from_the_Singapore_Cruise_Centre_-_20130311.jpg', sentosaline: '6/66/Singapore_cable_car_Mount_Faber_1.jpg',
+    siloso: 'd/d6/Fort_Siloso_entrance.jpg', cbb: 'c/c3/1_sentosa_aerial_2016.jpg', expo: '7/7e/Singapore_Expo_2023.jpg', jianbo: '3/35/Tiong_Bahru_Market_5%2C_Jul_06.JPG', adam: '3/36/Adam_Food_Centre%2C_2026.jpg',
+    rafflespark: '1/16/Marina_Bay_Singapore-3499.jpg', heapseng: 'a/ab/Kaya_toast_on_a_plate.jpg', prata: '1/19/YosriRotiCanai.jpg', jixiang: '3/32/Kue_ku_Jakarta.JPG',
+    changi: 'e/e8/Singapore_Changi_Airport_Terminal_3%2C_2019_%2801%29.jpg', changi2: 'f/f1/Changi_Airport%2C_Terminal_2%2C_Arrival_Hall_6.JPG',
+    f1pit: 'b/b3/Singapore_%28SG%29%2C_Marina_Bay_Street_Circuit%2C_F1_Pit_Building_--_2019_--_4478.jpg', funan: 'a/ab/Singapore_%28SG%29%2C_Funan_Mall_--_2019_--_215918.jpg', kfc: 'f/fa/Kallang_Wave_Mall_06-08-2025.jpg',
+    luge: '8/83/Sentosa_Luge%2C_Sentosa%2C_Aug_06.JPG', sensoryscape: 'b/b6/Sentosa_Sensoryscape_2026.jpg', palawan: '6/6f/Palawan_Beach%2C_Sentosa_%28184817%29.jpg',
+    albatross: 'a/a1/Royal_Albatross_in_Singapore_waters_on_a_hazy_day_-_20140921-03.JPG', mandai: 'c/cf/Singapore_mandai_zoo.JPG', oldairport: '5/5a/51_Old_Airport_Road_Food_Centre%2C_exterior.jpg',
+    // things and dishes
+    '@vortex': '2/2d/Rain_Vortex_Night_Jewel_Changi_Feb23_R16_06856.jpg', '@forest': 'f/f2/Shiseido_Forest_Valley%2C_Jewel_Changi_Airport%2C_April_2019.jpg', '@canopy': '6/6c/Canopy_Park_at_Jewel_Changi_Airport.jpg',
+    '@butterfly': '3/3f/Butterfly_Garden%2C_Changi_Airport_Terminal_3%2C_May_2026_01.jpg', '@cloudforest': '4/4d/Cloud_Forest%2C_Gardens_by_the_Bay%2C_Singapore.jpg', '@satay': '4/4b/Satay_Street_Lau_Pa_Sat_Singapore.jpg',
+    '@chickenrice': '7/77/Singapore_food_-_Tian_Tian_chicken_rice_Nov_2016.jpg', '@kaya': 'a/ab/Kaya_toast_on_a_plate.jpg', '@congee': '5/58/Chinese_rice_congee.jpg', '@popiah': 'a/ae/LunBhia.jpg',
+    '@appam': 'c/c3/Appam_-_%E0%AE%85%E0%AE%AA%E0%AF%8D%E0%AE%AA%E0%AE%AE%E0%AF%8D.jpg', '@pisang': '9/9f/Banana_Fritters_and_tea.jpg', '@bakchormee': '0/01/FishBallMeePok.jpg',
+    '@jiaozi': '8/88/%E5%8F%B0%E7%81%A3%E5%8D%97%E6%8A%95%E8%8D%89%E5%B1%AF%E6%B0%B4%E9%A4%83Nantou%2C_Taiwan_Caotun_dumplings.jpg', '@fishsoup': 'c/c7/Fish_soup_bee_hoon_at_Food_Junction%2C_May_26%2C_2013.jpg',
+    '@chwee': '8/8c/Chwee_kueh.jpg', '@merlionnight': '0/07/Merli%C3%B3n%2C_Marina_Bay%2C_Singapur%2C_2023-08-18%2C_DD_45-47_HDR.jpg',
+  };
+  // which photo a thing uses when it isn't the place's own photo
+  const TIMG = { vortex: '@vortex', rainvortex: '@vortex', forestvalley: '@forest', canopy: '@canopy', butterfly: '@butterfly', cloudforest: '@cloudforest', supertrees: 'gardens', kaya: '@kaya', jianbo: '@chwee', merlionvisit: '@merlionnight', laupasat: '@satay', maxwelllunch: '@chickenrice', welcome: 'jewel', madang: 'jewel' };
+  places.forEach((pl) => { if (IMG[pl.id]) pl.img = IMG[pl.id]; });
+
+  // ---------- Opening hours on your trip days (Sat 19 – Wed 23) ----------
+  // From Google Maps for the week of 7 Dec 2026, unless a post gave event hours. "Sat-Wed" covers every trip day.
+  // Format: "<days> HH:MM-HH:MM[,HH:MM-HH:MM]" segments joined by "; ", or "<days> 24h" / "<days> closed".
+  const PH = {
+    jewel: 'Sat-Wed 24h', changi: 'Sat-Wed 24h', changi2: 'Sat-Wed 24h', buddha: 'Sat-Wed 07:00-17:00', maxwell: 'Sat-Wed 08:00-22:00', amoy: 'Sat,Mon-Wed 06:30-21:00; Sun 06:30-18:00',
+    myeong: 'Sat-Wed 11:00-23:00', gardens: 'Sat-Wed 05:00-02:00', helix: 'Sat-Wed 24h', merlion: 'Sat-Wed 24h', laupasat: 'Sat-Wed 24h', rafflespark: 'Sat-Wed 24h', acm: 'Sat-Wed 10:00-19:00',
+    gallery: 'Sat-Wed 10:00-19:00', museum: 'Sat-Wed 10:00-19:00', raffleshotel: 'Sat 11:00-23:30; Sun-Wed 11:00-22:30', funan: 'Sat-Wed 11:00-21:30', cqcentral: 'Sat-Wed 11:00-22:00',
+    zouk: 'Sat,Wed 22:00-04:00; Sun-Tue closed', newbahru: 'Sat 09:00-20:00; Sun-Wed 09:00-19:00', citysquare: 'Sat-Wed 10:00-22:00', scape: 'Sat-Wed 10:00-22:00', orchardcentral: 'Sat-Wed 11:00-22:00',
+    orchardgateway: 'Sat-Wed 10:30-22:30', ion: 'Sat-Wed 10:00-22:00', wisma: 'Sat-Wed 10:00-22:00', ngeeann: 'Sat-Wed 10:00-21:30', botanic: 'Sat-Wed 05:00-24:00', vivocity: 'Sat-Wed 10:00-22:00',
+    uss: 'Sat 10:00-18:00; Sun-Wed 10:00-20:00', hpvisions: 'Sat-Wed 11:00-22:00', siloso: 'Sat-Wed 09:00-22:00', cbb: 'Sat-Wed 11:00-21:00', altitudex: 'Sat-Sun 10:00-21:00; Mon-Wed 11:00-21:00',
+    exploria: 'Sat-Sun 11:00-21:00; Mon-Wed 12:00-20:00', nb: 'Sat-Wed 11:00-21:00', heapseng: 'Sat-Wed 05:00-16:00', oldairport: 'Sat-Wed 06:00-22:30', prata: 'Sat 07:00-04:00; Sun-Wed 07:00-02:00',
+    kek: 'Sat-Wed 11:00-13:45,17:00-22:00', clementi: 'Sat-Wed 07:00-21:00', jianbo: 'Sat-Wed 07:00-20:00', jixiang: 'Sat,Mon-Wed 08:00-16:30; Sun closed', adam: 'Sat-Wed 07:00-02:00',
+    laiheng: 'Sat-Sun 06:30-16:00; Mon closed; Tue-Wed 06:30-15:00', kfc: 'Sat 24h; Sun 07:00-02:00; Mon-Wed 07:00-23:00', expo: 'Sat-Wed 08:00-22:00', stadium: 'Sat-Wed 11:00-22:00',
+  };
+  const TH = {
+    kaya: 'Sat-Wed 08:00-20:00', spicywife: 'Sat-Sun closed; Mon-Wed 10:45-14:30', starbucks: 'Sat 24h; Sun 00:00-23:00; Mon-Wed 07:30-23:00', yu: 'Sat-Wed 10:00-22:00',
+    vortex: 'Sat-Wed 10:00-22:00', forestvalley: 'Sat-Wed 24h', canopy: 'Sat-Sun 10:00-22:00; Mon-Wed 10:00-21:00', ces: 'Sat-Sun 10:00-20:00; Mon-Wed 11:00-20:00',
+    butterfly: 'Sat-Wed 24h', slide: 'Sat-Wed 12:00-22:30', fortsiloso: 'Sat-Wed 09:00-22:00', ussday: 'Sat 10:00-18:00; Sun-Wed 10:00-20:00', hpvisit: 'Sat-Wed 11:00-22:00',
+    skydive: 'Sat-Sun 10:00-21:00; Mon-Wed 11:00-21:00', owa: 'Sat-Wed 08:00-21:00', photoism2: 'Sat-Wed 10:00-22:00', longbar: 'Sat 11:00-23:30; Sun-Wed 11:00-22:30',
+    charles: 'Sat-Wed 10:00-22:00', twg: 'Sat-Wed 10:00-22:00', lovebonito: 'Sat-Wed 10:00-22:00', rockfish: 'Sat-Wed 10:00-22:00', yakun: 'Sat-Wed 07:30-22:00', oldchangkee: 'Sat-Sun 10:00-22:00; Mon-Wed 10:00-21:00',
+    funanvisit: 'Sat-Wed 11:00-21:30', buddhavisit: 'Sat-Wed 07:00-17:00', maxwelllunch: 'Sat-Wed 08:00-22:00', myeongdinner: 'Sat-Wed 11:00-23:00', merlionvisit: 'Sat-Wed 24h',
+    laupasat: 'Sat-Sun 15:00-03:00; Mon-Wed 19:00-03:00', f1walk: 'Sat-Wed 24h', jianbo: 'Sat-Wed 07:00-20:00', jixiang: 'Sat,Mon-Wed 08:00-16:30; Sun closed', heapseng: 'Sat-Wed 05:00-16:00',
+    oldairport: 'Sat-Wed 06:00-22:30', prata: 'Sat 07:00-04:00; Sun-Wed 07:00-02:00', kek: 'Sat-Wed 11:00-13:45,17:00-22:00', clementi: 'Sat-Wed 07:00-21:00', adam: 'Sat-Wed 07:00-02:00',
+    laiheng: 'Sat-Sun 06:30-16:00; Mon closed; Tue-Wed 06:30-15:00', nbsale: 'Sat-Wed 11:00-21:00', miniso: 'Sat-Wed 10:00-22:00', avengers: 'Sat-Wed 10:00-21:30', butterbear: 'Sat-Wed 10:30-22:30',
+  };
+  const HNOTE = {
+    kaya: 'Kopitiam at T2 opens 8am. Before that, Singapore Food Street at T3 (B2) is open 24 hours.',
+    laupasat: 'Hours are for Satay Street outside. The market hall itself is open 24 hours, but many indoor stalls close by late evening.',
+    maxwelllunch: 'The centre is open 8am–10pm; each stall keeps its own hours (see What to eat).',
+    ussday: 'Hours shown on Google Maps for early December; holiday hours can change, so check the USS app the day before.',
+    butterbear: 'Mall hours.', miniso: 'Mall hours.', avengers: 'Mall hours.', funanvisit: 'Mall hours.',
+  };
+
+  // ---------- Best time to visit ----------
+  const BT = {
+    land: 'Allow 30–45 minutes for immigration and bags.', meet: 'Meet at the T2 Arrival Hall exit once you are through.', sim: 'Right after you land, while you wait.',
+    kaya: 'Once everyone is out, from 8am at the T2 Kopitiam.', ezlink: 'On arrival, from the vending machines at T2 or T3.',
+    checkin: 'Be at the counter 3 hours before an international flight; counters close earlier than boarding.', flight: '',
+    butterfly: 'Daytime, when the butterflies are most active. It is airside, so go after immigration on Wed 23.', slide: 'Weekday afternoons, after it opens at noon.',
+    vortex: 'Evening, when the light and sound shows run (the BTS showcase is at 8pm and 9pm until 26 Dec). By day, Level 5 gives the best top-down view.',
+    forestvalley: 'Early morning is quiet; evenings for the lit-up waterfall.', canopy: 'Late afternoon into evening, and weekdays over weekends.', ces: 'Weekday mornings are quietest.', jewelxmas: 'Evenings, when the lights are on.',
+    madang: 'Book a slot; mornings near 11am opening are calmer.', welcome: 'Morning, right after it opens at 10am, for photos without a queue.', rainvortex: 'Get to Forest Valley 20–30 minutes before 8pm or 9pm for a good spot.',
+    yu: 'Any time it is open; stocks of the free keychain are limited, so earlier in the day is safer.', starbucks: 'Mornings before the Jewel crowds build up.', mahou: 'Morning on a weekday.', poke: 'Morning on a weekday.',
+    ctown: 'Morning for easier browsing, or evening when the lanterns are lit.', lion: 'Come 10 minutes early for a spot near the stage; it is a 5-minute walk from Maxwell.', solstice: 'Afternoon; pick the shows you like from the schedule.', buddhavisit: 'Morning, when it is cooler and calmer. Shoulders and knees covered.',
+    maxwelllunch: 'Before 11:45am or after 2pm to skip the lunch rush; some famous stalls close by mid-afternoon or sell out.', spicywife: 'Weekdays before noon; closed on weekends.',
+    amarawall: 'Any time; quieter mid-morning.', myeongdinner: 'Early dinner, before 7pm, or book ahead.', jianbo: 'Breakfast, before the good stuff sells out.', jixiang: 'Morning, when the kueh are freshest.',
+    cloudforest: 'Late afternoon, then stay for the evening shows; the misty waterfall is at its best in the cool dome.', supertrees: 'Find a spot under the grove by 9:15pm.', borealis: 'Arrive 10 minutes early; stay on for the BTS show at 9:35pm.',
+    wonderland: 'Book an off-peak night online for the cheapest tickets.', mariokart: 'Afternoon or early evening.', chagee: 'Before 5:30pm, when no ticket is needed.',
+    arired: 'After 7pm when the light-up starts; best before midnight.', btsbench: 'Evening, to watch the ARI RED light-up across the bay.', merlionvisit: 'After dark for the lit-up skyline, or early morning before the tour buses.',
+    laupasat: 'After 7pm, when Satay Street closes to traffic and the grills fire up.', kaleidoscope: 'After dark, from 7pm.', flyerride: 'Sunset or after dark for city lights.',
+    f1walk: 'Evening, when it is cooler.', ridewave: 'Daytime for sea views; it leaves every 30 minutes.',
+    wander: 'Late afternoon into the evening light-up.', popup: 'Book the earliest Weverse slot.', arttrail: 'Weekday morning, soon after 10am.', gallerymenus: 'Late morning or a late lunch.',
+    galleryrave: 'Arrive early for the queue.', dancemirror: 'Morning, soon after 10am.', facade: 'After 7:30pm.', randomplay: 'Arrive by 7pm.', golden: 'After dark.',
+    longbar: 'Afternoon, before the evening queue.', gardenmarket: 'Morning, before the crowds.', funanvisit: 'Any time; weekdays are calmer.', messagezone: 'Afternoon.', encore: 'After the concert.',
+    xmasstory: 'After dark.', newbahru: 'Late morning on a weekday; the bubble show runs every 30 minutes.',
+    lockers: 'Hours before the show; they run out fast on concert days.', feelalive: 'Early afternoon, before the concert crowds arrive.', sphere: 'Daytime for photos, or after dark when it glows.',
+    concert: 'Get to The Kallang early for lockers, merch and the photo spots.', roof: 'After 7:30pm.', kfcparty: '',
+    photoism1: 'Weekday afternoon.', photoism2: 'Weekday afternoon.', mural: 'Daytime for photos.', escape: 'Weekday afternoon.', butterbear: 'Weekday afternoon.',
+    orchardlights: 'After dark; "Snowfall" is at 8pm and 9pm.', charles: 'Weekday mornings; weekends are busy.', twg: 'Afternoon tea time.', lovebonito: 'Weekday mornings.', rockfish: 'Weekday mornings.',
+    yakun: 'Breakfast or an afternoon break.', oldchangkee: 'Any time, as a snack.', hptree: 'Get there 10 minutes before a show.', miniso: 'Weekday mornings.', avengers: 'Daytime.', glow: 'After 7:30pm.',
+    sentosaexpress: 'Mornings, before the crowds; walk the Boardwalk if the queue is long.', ussday: 'Be at the gates before opening and head to the big rides first.', lightscape: 'After 7:30pm.',
+    fireworks: 'Get a spot around Lake Hollywood 15 minutes early.', nightout: 'Arrive from 6:30pm for security and the gift pickup.',
+    oceanariumvisit: 'Go early in the day, before the tour groups.', fanvillage: 'Weekday late morning.', btspopup: 'Book the earliest slot.', rwsdining: 'Lunch or an early dinner.',
+    dockside: 'Daytime for photos, or golden hour.', onboard: 'Afternoon.', dinnerdeck: 'Sunset seating.', cocktail: 'Late night.', hpvisit: 'Weekday morning, right at opening.',
+    luge: 'Before 3pm: quieter and on the cheaper off-peak price.', cablecar: 'Late afternoon into sunset.', fortsiloso: 'Late afternoon, when it is cooler.',
+    hammock: 'Around 7pm, when the photo points light up.', photopoints: 'After 7pm, when they are lit.', inflatable: 'Sunset; check it has reopened after maintenance.',
+    drone: 'Get there by 8pm for the 8:30pm drone show.', skydive: 'For the free flight shows, 12pm or 5pm.',
+    beauty: 'Weekday mornings.', eastplaza: 'Morning, before it gets hot.', owa: 'Lunch.', exploriavisit: 'Weekday afternoon.', nbsale: 'Weekday, near opening.',
+    heapseng: 'Early morning, for the old-school breakfast crowd.', oldairport: 'Dinner, from 6pm.', prata: 'Breakfast or late-night supper.', kek: 'Dinner from 5pm; book or come early.',
+    clementi: 'Breakfast.', adam: 'Late night supper.', laiheng: 'Morning, before it sells out.',
+    stamprally: 'Collect stamps as you pass each ★ site.', breadtalk: 'Any time.', mrcoconut: 'A hot afternoon.', onigiri: 'Any time.', helloride: 'Evening, along the Marina Bay waterfront for the light-up.',
+    birthday: '', battery: 'The night before the concert.', uterusloop: 'Early morning, before 8am, when it is cooler.', ghibli: 'Weekday daytime.',
+    dropbags: '', rest: '', rest2: '', leave: '', checkout: 'Check-out time at most hotels is 11am or noon.', back: '',
+  };
+
+  // ---------- What to eat (stalls inside food centres) ----------
+  const DISHES = {
+    maxwelllunch: [
+      { stall: 'Tian Tian Hainanese Chicken Rice', where: '#01-10/11', dish: 'Hainanese chicken rice', what: 'Silky poached chicken served at room temperature, with rice cooked in chicken stock, ginger and pandan. Eat it with the chilli-lime sauce, ginger paste and dark soy.', h: 'Sat-Sun,Tue-Wed 08:30-20:00; Mon closed', img: '@chickenrice', tip: 'The most famous stall here, so expect a queue.' },
+      { stall: 'Ah Tai Hainanese Chicken Rice', dish: 'Hainanese chicken rice', what: 'The same dish from another well-known stall here, usually with a much shorter queue. Opened by a former Tian Tian cook.', price: 'S$5–7', h: 'Sat-Mon,Wed 11:00-19:30; Tue closed', img: '@chickenrice' },
+      { stall: 'Maxwell Fuzhou Oyster Cake', where: '#01-05', dish: 'Fuzhou oyster cake', what: 'A round, crispy-edged fritter filled with oysters, minced pork, prawns and celery. A snack, not a full meal.', price: 'S$2.50', h: 'Sat,Mon-Wed 09:00-20:00; Sun closed' },
+      { stall: 'Zhen Zhen Porridge', dish: 'Cantonese congee', what: 'Rice cooked down until silky smooth, topped with fish slices, chicken or century egg, fried shallots and spring onion.', h: 'Sat-Mon,Wed 05:30-14:00; Tue closed', img: '@congee', tip: 'Closes at 2pm, so go before 1pm.' },
+      { stall: 'Jin Hua Sliced Fish Bee Hoon', where: '#01-77', dish: 'Fish soup bee hoon', what: 'Rice vermicelli in a milky fish broth with sliced or fried fish.', h: 'Sat-Wed 11:30-19:00', img: '@fishsoup', tip: 'Some guides list it as weekdays only, so check on a Saturday.' },
+      { stall: 'Rojak, Popiah & Cockle', where: '#01-56', dish: 'Popiah and rojak', what: 'Popiah: a soft crêpe rolled around braised turnip, egg, peanuts and sweet sauce. Rojak: fruit, vegetables and dough fritters tossed in a thick prawn-paste sauce with crushed peanuts.', img: '@popiah' },
+      { stall: 'Tong Xin Ju Special Shanghai Tim Sum', dish: 'Pork and chive dumplings', what: 'Handmade dumplings, steamed or pan-fried.', price: 'S$5.60 for 8', h: 'Sat-Sun,Tue 11:30-20:30; Mon,Wed closed', img: '@jiaozi' },
+      { stall: 'Hock Lai Seng Teochew Fishball Bak Chor Mee', dish: 'Bak chor mee', what: 'Springy noodles tossed in vinegar and chilli with minced pork and fishballs, with a bowl of soup on the side.', price: 'S$5, or S$7 with soup', h: 'Sat,Tue-Wed 07:00-15:00; Sun-Mon closed', img: '@bakchormee' },
+      { stall: 'Mr Appam', dish: 'Appam', what: 'A fermented rice-flour pancake, crisp and lacy at the edges and soft in the middle, in 16 flavours. Also putu mayam (steamed rice-noodle nests with coconut and sugar).', price: 'Banana appam S$3.80; putu mayam S$3', h: 'Sat-Mon,Wed 11:00-20:00; Tue closed', img: '@appam' },
+      { stall: 'Lakeview (Upper Thomson) Kim Goreng Pisang', dish: 'Goreng pisang', what: 'Crunchy battered banana fritters, plus 3-in-1 nian gao (sticky rice cake with sweet potato and yam). A sweet finish.', price: 'S$1–1.50 each', h: 'Sat-Sun,Tue-Wed 08:00-22:00; Mon closed', img: '@pisang' },
+    ],
+    laupasat: [
+      { stall: 'Best Satay 7 & 8 (Satay Street)', where: 'Stalls 7 and 8, on Boon Tat Street outside the hall', dish: 'Satay', what: 'Skewers of marinated chicken, beef or mutton (and prawns) grilled over charcoal, with peanut sauce, cucumber, onion and ketupat (pressed rice cakes). Order by the stick, usually in tens.', h: 'Sat-Sun 15:00-03:00; Mon-Wed 19:00-03:00', img: '@satay', tip: 'The most popular satay stalls here.' },
+    ],
+    kaya: [
+      { stall: 'Kopitiam (T2) or Singapore Food Street (T3, open 24 hours)', dish: 'Kaya toast set', what: 'Toast spread with kaya (a sweet coconut and egg jam) and a slab of cold butter, with two soft-boiled eggs you season with soy sauce and white pepper, and a kopi (local coffee).', price: 'From S$2', img: '@kaya' },
+    ],
+  };
+
+  T.forEach((t) => {
+    if (TH[t.id] && !t.op && !t.fx) t.hrs = TH[t.id];
+    if (HNOTE[t.id]) t.hrsNote = HNOTE[t.id];
+    if (BT[t.id]) t.bt = BT[t.id];
+    if (TIMG[t.id]) t.img = IMG[TIMG[t.id]] || TIMG[t.id];
+    if (DISHES[t.id]) t.dishes = DISHES[t.id].map((d) => Object.assign({}, d, { img: d.img ? IMG[d.img] : null }));
+  });
+  places.forEach((pl) => { if (PH[pl.id]) pl.hrs = PH[pl.id]; });
+
+  return { title: 'Singapore BTS trip', subtitle: '19–23 Dec 2026 · BTS THE CITY ARIRANG', hotel: 'hotel81', days, places, things: T, plan, zones, planRev: '2026-12-06d', imgBase: 'https://upload.wikimedia.org/wikipedia/commons/thumb/' };
 })();

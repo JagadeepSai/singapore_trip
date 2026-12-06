@@ -53,12 +53,14 @@
     </div>
     <label class="search"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg><input id="q" type="search" placeholder="Search places, events, food…" aria-label="Search things to do" autocomplete="off"></label>
     <div class="chips" id="filters" role="group" aria-label="Filter by type"></div>
+    <div class="chips zone-chips" id="zoneFilters" role="group" aria-label="Filter by area"></div>
     <label class="switch-row"><span id="onlyLabel">Only what's on this day</span><input type="checkbox" id="onlyOpen" role="switch"></label>
     <p class="muted small hint">Drag a card into the day (or onto a day tab), or tap + to add it where it fits best.</p>
     <div class="lib-list" id="libList"></div>
   </aside>
 
   <main class="main" id="plan">
+    <div class="updbar" id="updBar" hidden role="status"><div><b>The trip plan has been updated.</b> <span>New: everyone's arrivals on Sat 19, the airport, and more.</span></div><div class="btns"><button type="button" class="btn primary" id="updLoad">Load the update</button><button type="button" class="btn" id="updKeep">Keep my plan</button></div></div>
     <section class="map-card" aria-label="Map of the day">
       <div id="map" class="map" role="region" aria-label="Map with the day's stops"></div>
       <iframe id="gframe" class="gframe" title="Google Maps route for the day" hidden loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>

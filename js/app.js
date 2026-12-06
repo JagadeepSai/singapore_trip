@@ -19,6 +19,10 @@
     taxi: 'M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z',
     star: 'M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z',
     plus: 'M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z', minus: 'M19 13H5v-2h14v2z',
+    clock: 'M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z',
+    bulb: 'M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7z',
+    search: 'M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z',
+    bowl: 'M8.1 13.34l2.83-2.83L3.91 3.5a4.008 4.008 0 000 5.66l4.19 4.18zm6.78-1.81c1.53.71 3.68.21 5.27-1.38 1.91-1.91 2.28-4.65.81-6.12-1.46-1.46-4.2-1.1-6.12.81-1.59 1.59-2.09 3.74-1.38 5.27L3.7 19.87l1.41 1.41L12 14.41l6.88 6.88 1.41-1.41L13.41 13l1.47-1.47z',
     more: 'M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z',
     warn: 'M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z', check: 'M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z',
     lock: 'M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z',
@@ -46,7 +50,7 @@
   const fresh = () => {
     const plan = clone(D.plan);
     Object.values(plan).forEach((d) => d.stops.forEach((s) => (s.id = uid())));
-    return { v: 1, plan, custom: { places: [], things: [] }, edits: {}, ui: { day: D.days[0].id, filter: 'All', only: true, q: '', view: 'google', travel: 'walking', open: {}, gpart: 0 } };
+    return { v: 1, base: D.planRev, plan, custom: { places: [], things: [] }, edits: {}, ui: { day: D.days[0].id, filter: 'All', zone: 'All', zc: {}, only: true, q: '', view: 'google', travel: 'walking', open: {}, gpart: 0 } };
   };
   let st;
   try { st = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { st = null; }
@@ -54,6 +58,12 @@
   st.ui = Object.assign(fresh().ui, st.ui || {});
   st.custom = st.custom || { places: [], things: [] };
   st.edits = st.edits || {};
+  // The built-in plan was updated since this browser saved it: take it over if untouched, otherwise offer it.
+  let planUpdate = false;
+  if (st.base !== D.planRev) {
+    if (st.base && !st.touched) { st.plan = fresh().plan; st.base = D.planRev; }
+    else planUpdate = true;
+  }
   let routes = {};
   try { routes = JSON.parse(localStorage.getItem(RKEY) || '{}'); } catch (e) { routes = {}; }
   const hist = [];
@@ -64,6 +74,7 @@
   const commit = (fn, opts = {}) => {
     hist.push(JSON.stringify({ plan: st.plan, custom: st.custom, edits: st.edits }));
     if (hist.length > 40) hist.shift();
+    st.touched = true;
     fn();
     save();
     render(opts);
@@ -85,16 +96,52 @@
   const hasXY = (p) => p && p.lat != null && p.lng != null;
   const isCustom = (t) => st.custom.things.some((x) => x.id === t.id);
 
+  /* ---------------- opening hours ---------------- */
+  const DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  const dowOf = (day) => { const [y, m, d] = day.split('-').map(Number); return DOW[new Date(Date.UTC(y, m - 1, d)).getUTCDay()]; };
+  const NO_INHERIT = ['jewel', 'changi', 'changi2', 'gardens', 'helix', 'merlion', 'rafflespark', 'laupasat', 'hotel81', 'anywhere'];
+  const hrsCache = {};
+  const parseHrs = (str) => {
+    if (hrsCache[str]) return hrsCache[str];
+    const out = {};
+    const expand = (spec) => spec.split(',').flatMap((part) => {
+      const [a, b] = part.split('-'); if (!b) return [a];
+      const r = []; for (let k = DOW.indexOf(a); ; k = (k + 1) % 7) { r.push(DOW[k]); if (DOW[k] === b || r.length > 7) break; } return r;
+    });
+    str.split(';').map((x) => x.trim()).filter(Boolean).forEach((seg) => {
+      const sp = seg.indexOf(' '); const v = seg.slice(sp + 1).trim();
+      const val = v === '24h' ? { h24: true } : v === 'closed' ? { closed: true }
+        : { spans: v.split(',').map((r) => { const [o, c] = r.split('-').map(toMin); return [o, c <= o ? c + 1440 : c]; }) };
+      expand(seg.slice(0, sp)).forEach((d) => (out[d] = val));
+    });
+    return (hrsCache[str] = out);
+  };
+  // Hours of a thing on a given day: event hours from the posts, its own hours, or (for shops in a mall etc.) the place's.
+  const hoursOn = (t, day, place) => {
+    if (!t || t.fx) return null;
+    if (t.op || t.cl) { const o = toMin(t.op), c = toMin(t.cl); return { spans: [[o, c != null && o != null && c <= o ? c + 1440 : c]], src: 'event' }; }
+    const p = place || placeById(t.p);
+    const str = t.hrs || (t.t !== 'Stay' && p && p.hrs && !NO_INHERIT.includes(p.id) ? p.hrs : null);
+    if (!str) return null;
+    const v = parseHrs(str)[dowOf(day)];
+    return v ? Object.assign({ src: t.hrs ? 'own' : 'place' }, v) : null;
+  };
+  const placeHoursOn = (p, day) => (p && p.hrs ? parseHrs(p.hrs)[dowOf(day)] || null : null);
+  const spanText = ([o, c]) => (c == null ? 'from ' + fmt(o) : o == null ? 'until ' + fmt(c) : fmt(o) + '–' + fmt(c));
+  const hoursText = (h) => (!h ? '' : h.closed ? 'Closed' : h.h24 ? 'Open 24 hours' : 'Open ' + h.spans.map(spanText).join(', '));
+  const tripHours = (getter) => D.days.map((d) => [d.short, getter(d.id)]).filter((x) => x[1]);
+
   const avail = (t, day) => {
     if (t.dates && t.dates.length) return t.dates.includes(day) ? { ok: true } : { ok: false, why: 'Only on ' + t.dates.map(niceDate).join(', ') };
     if (t.from && day < t.from) return { ok: false, why: 'Starts ' + niceDate(t.from) };
     if (t.to && day > t.to) return { ok: false, why: 'Ended ' + niceDate(t.to) };
+    const h = hoursOn(t, day);
+    if (h && h.closed) return { ok: false, why: 'Closed on ' + dowOf(day) };
     return { ok: true };
   };
   const whenText = (t) => {
     const bits = [];
     if (t.fx) bits.push(fmt(toMin(t.fx)) + (t.alt ? ' (also ' + t.alt.split(',').map((x) => fmt(toMin(x.trim()))).join(', ') + ')' : ''));
-    else if (t.op || t.cl) bits.push((t.op ? fmt(toMin(t.op)) : '') + '–' + (t.cl ? fmt(toMin(t.cl)) : ''));
     if (t.dates && t.dates.length) bits.push(t.dates.length > 3 ? niceDate(t.dates[0]) + ' – ' + niceDate(t.dates[t.dates.length - 1]) + ' (some days)' : t.dates.map(niceDate).join(', '));
     else if (t.from || t.to) bits.push((t.from ? niceDate(t.from) : '') + ' – ' + (t.to ? niceDate(t.to) : ''));
     return bits.join(' · ');
@@ -181,7 +228,9 @@
         if (f != null && !(j === 0 && anchor === f)) {
           if (f < start - 1 || f + (th.d || 0) > end + 1) warns.push(`${th.n} is at ${fmt(f)}, outside your time here (${fmt(start)}–${fmt(end)}).`);
         } else if (f == null) {
-          const op = toMin(th.op), cl = toMin(th.cl);
+          const hh = hoursOn(th, dayId, place);
+          const sp = hh && hh.spans ? hh.spans : null;
+          const op = sp ? sp[0][0] : null, cl = sp ? sp[sp.length - 1][1] : null;
           const one = ths.length === 1;
           if (op != null && (one ? start < op - 1 : end <= op)) warns.push(`${th.n} opens at ${fmt(op)}.`);
           if (cl != null && (one ? end > cl + 1 : start >= cl)) warns.push(`${th.n} closes at ${fmt(cl)}.`);
@@ -229,8 +278,51 @@
   };
   const matchQ = (t, p, q) => !q || [t.n, p.name, p.area, t.note, t.where, t.tags, t.t].join(' ').toLowerCase().includes(q);
   let libSortable = null;
+  // photos, map thumbnails and links
+  const imgUrl = (path, w) => (path ? D.imgBase + path + '/' + w + 'px-' + path.split('/').pop() : '');
+  const imgPage = (path) => 'https://commons.wikimedia.org/wiki/File:' + path.split('/').pop();
+  const tileBg = (p, size, z = 16) => {
+    if (!hasXY(p)) return '';
+    const n = 2 ** z, x = (p.lng + 180) / 360 * n * 256, la = p.lat * Math.PI / 180;
+    const y = (1 - Math.log(Math.tan(la) + 1 / Math.cos(la)) / Math.PI) / 2 * n * 256;
+    const x0 = x - size / 2, y0 = y - size / 2, L = [];
+    for (let tx = Math.floor(x0 / 256); tx <= Math.floor((x0 + size) / 256); tx++)
+      for (let ty = Math.floor(y0 / 256); ty <= Math.floor((y0 + size) / 256); ty++)
+        L.push(`url(https://a.basemaps.cartocdn.com/rastertiles/voyager/${z}/${tx}/${ty}.png) ${Math.round(tx * 256 - x0)}px ${Math.round(ty * 256 - y0)}px / 256px 256px no-repeat`);
+    return L.join(',');
+  };
+  const thumbHtml = (path, p, size, badge = '') => {
+    if (path) return `<div class="thumb" style="width:${size}px;height:${size}px"><img src="${imgUrl(path, 250)}" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('none');this.remove()">${badge}</div>`;
+    const bg = tileBg(p, size);
+    if (bg) return `<div class="thumb map" style="width:${size}px;height:${size}px;background:${bg}" title="Map of the spot"><span class="pin"></span>${badge}</div>`;
+    return `<div class="thumb none" style="width:${size}px;height:${size}px">${badge}</div>`;
+  };
+  const gUrl = (t, p) => {
+    const parts = [t ? t.n : ''];
+    if (p && p.id !== 'anywhere' && (!t || !t.n.toLowerCase().includes(p.name.toLowerCase()))) parts.push(p.name);
+    return 'https://www.google.com/search?q=' + encodeURIComponent(parts.filter(Boolean).join(' ') + ' Singapore');
+  };
+  const gBtn = (url, label) => `<a class="gbtn" href="${url}" target="_blank" rel="noopener" aria-label="Google search: ${esc(label)}" title="Search Google">${svg('search', '', 16)}<span>Google</span></a>`;
+  const hoursLine = (h, day, extra = '') => {
+    if (!h) return '';
+    return `<div class="hrs${h.closed ? ' closed' : ''}">${svg('clock', '', 14)}<span><b>${esc(dayLabel(day))}:</b> ${esc(hoursText(h))}${h.src === 'place' ? ' <span class="muted">(venue hours)</span>' : ''}${extra}</span></div>`;
+  };
+  const bestLine = (t) => (t.bt ? `<div class="best">${svg('bulb', '', 14)}<span><b>Best time:</b> ${esc(t.bt)}</span></div>` : '');
+  const dishesHtml = (t, day) => `<div class="dishes">${t.dishes.map((d) => {
+    const h = d.h ? parseHrs(d.h)[dowOf(day)] : null;
+    return `<div class="dish">${d.img ? `<img src="${imgUrl(d.img, 250)}" alt="" loading="lazy" decoding="async" onerror="this.outerHTML='<div class=&quot;dimg none&quot;></div>'">` : `<div class="dimg none">${svg('Food', '', 20)}</div>`}
+      <div class="dbody"><div class="dname">${esc(d.dish)} <span class="muted">· ${esc(d.stall)}</span></div>
+      <div class="dwhat">${esc(d.what)}</div>
+      <div class="dmeta">${[d.price ? `<b>${esc(d.price)}</b>` : '', d.where ? esc(d.where) : '', h ? `<span class="${h.closed ? 'cl' : ''}">${esc(dayLabel(day))}: ${esc(hoursText(h))}</span>` : (d.h ? '' : 'Hours not listed')].filter(Boolean).join(' · ')}</div>
+      ${d.tip ? `<div class="dtip">${esc(d.tip)}</div>` : ''}
+      <a class="dlink" href="https://www.google.com/search?q=${encodeURIComponent(d.stall + ' ' + (placeById(t.p) || {}).name + ' Singapore')}" target="_blank" rel="noopener">${svg('search', '', 13)}Google</a></div></div>`;
+  }).join('')}</div>`;
+  const dishToggle = (t) => (t.dishes ? `<button type="button" class="dishbtn" data-exp="dish:${t.id}" aria-expanded="${!!st.ui.open['dish:' + t.id]}">${svg('bowl', '', 14)}What to eat · ${t.dishes.length} ${t.dishes.length === 1 ? 'pick' : 'stalls'}${svg('down', 'chev', 16)}</button>` : '');
+
+  const zoneList = () => D.zones.concat([{ id: 'custom', name: 'Your own places', icon: '⭐', places: [] }]);
+  const zoneOf = (p) => (p && p.zone) || 'custom';
   const renderLib = () => {
-    const q = st.ui.q.trim().toLowerCase(), day = st.ui.day, f = st.ui.filter;
+    const q = st.ui.q.trim().toLowerCase(), day = st.ui.day, f = st.ui.filter, zf = st.ui.zone || 'All';
     const all = things();
     const planned = plannedOn();
     const visible = all.filter((t) => {
@@ -243,15 +335,17 @@
     TYPES.forEach((ty) => (counts[ty] = visible.filter((t) => t.t === ty).length));
     $('#filters').innerHTML = ['All'].concat(TYPES).filter((ty) => ty === 'All' || counts[ty]).map((ty) =>
       `<button type="button" class="chip-btn" data-f="${ty}" aria-pressed="${f === ty}">${ty === 'All' ? '' : `<span class="dot" style="background:${TCOL[ty]}"></span>`}${ty} <span class="n">${counts[ty]}</span></button>`).join('');
-    const list = visible.filter((t) => f === 'All' || t.t === f);
+    const byType = visible.filter((t) => f === 'All' || t.t === f);
+    const zcount = {};
+    byType.forEach((t) => { const z = zoneOf(placeById(t.p)); zcount[z] = (zcount[z] || 0) + 1; });
+    const ZL = zoneList();
+    $('#zoneFilters').innerHTML = `<button type="button" class="chip-btn" data-zf="All" aria-pressed="${zf === 'All'}">All areas <span class="n">${byType.length}</span></button>` +
+      ZL.filter((z) => zcount[z.id]).map((z) => `<button type="button" class="chip-btn" data-zf="${z.id}" aria-pressed="${zf === z.id}"><span aria-hidden="true">${z.icon}</span>${esc(z.name.split(/[,&(]/)[0].trim())} <span class="n">${zcount[z.id]}</span></button>`).join('');
+    const list = byType.filter((t) => zf === 'All' || zoneOf(placeById(t.p)) === zf);
     const byPlace = new Map();
     list.forEach((t) => { if (!byPlace.has(t.p)) byPlace.set(t.p, []); byPlace.get(t.p).push(t); });
-    const order = (p) => (p.id === 'anywhere' ? 9 : TYPES.indexOf(p.list) < 0 ? 8 : TYPES.indexOf(p.list));
-    const groups = [...byPlace.entries()].map(([pid, ts]) => [placeById(pid), ts]).sort((a, b) => {
-      const sa = a[1].some((t) => t.stamp) ? 0 : 1, sb = b[1].some((t) => t.stamp) ? 0 : 1;
-      return order(a[0]) - order(b[0]) || sa - sb || a[0].name.localeCompare(b[0].name);
-    });
-    $('#libCount').textContent = `${list.length} thing${list.length === 1 ? '' : 's'} at ${groups.length} place${groups.length === 1 ? '' : 's'} · grouped by place`;
+    const groups = [...byPlace.entries()].map(([pid, ts]) => [placeById(pid), ts]);
+    $('#libCount').textContent = `${list.length} thing${list.length === 1 ? '' : 's'} at ${groups.length} place${groups.length === 1 ? '' : 's'} · grouped by area`;
     $('#onlyLabel').innerHTML = `Only what's on <b>${esc(dayLabel(day))}</b>`;
     $('#onlyOpen').checked = !!st.ui.only;
     if (!groups.length) { $('#libList').innerHTML = '<div class="empty">Nothing matches. Try another filter, or add a custom event.</div>'; return; }
@@ -271,30 +365,51 @@
       return bits.join(' · ');
     };
     const bookTag = (t) => (t.book && t.book !== 'Skip' ? `<span class="tag ${t.book === 'Booked' ? 'ok' : 'warn'}">${t.book === 'Booked' ? 'Booked' : 'Book: ' + esc(t.book.toLowerCase())}</span>` : t.book === 'Skip' ? '<span class="tag plain">Skip</span>' : '');
-    $('#libList').innerHTML = groups.map(([p, ts]) => {
-      const ty = ts[0].t, multi = ts.length > 1;
-      const icon = `<div class="cicon" style="background:${TBG[p.list] || TBG[ty]}">${svg(TYPES.includes(p.list) ? p.list : ty).replace('<svg', `<svg fill="${TCOL[p.list] || TCOL[ty]}"`)}${multi ? `<span class="cnt">${ts.length}</span>` : ''}</div>`;
+    const tagsRow = (t) => (chipFor(t) || bookTag(t) ? `<div class="ptags">${chipFor(t)}${bookTag(t)}</div>` : '');
+    const typeBadge = (ty, n) => `<span class="tbadge" style="background:${TCOL[ty] || TCOL.Other}" title="${esc(ty)}">${svg(TYPES.includes(ty) ? ty : 'Other', '', 11)}${n ? `<b>${n}</b>` : ''}</span>`;
+    const cardFor = ([p, ts]) => {
+      const multi = ts.length > 1;
       if (!multi) {
         const t = ts[0];
-        const title = t.n === p.name ? esc(t.n) : esc(t.n);
-        return `<div class="pcard dragit" data-thing="${t.id}"><div class="prow"><span class="grip" aria-hidden="true">${GRIP}</span>${icon}
-          <div class="pmain"><div class="pname"><button type="button" class="linklike" data-info="${t.id}">${title}</button>${t.stamp ? STAR : ''}</div>
-          <div class="pmeta">${t.n === p.name ? '' : esc(p.name) + ' · '}${meta(t, p, t.n === p.name)}</div>
-          ${chipFor(t) || bookTag(t) ? `<div style="display:flex;gap:5px;flex-wrap:wrap">${chipFor(t)}${bookTag(t)}</div>` : ''}</div>${addBtn(t)}</div></div>`;
+        const open = !!st.ui.open['dish:' + t.id];
+        return `<div class="pcard dragit" data-thing="${t.id}"><div class="prow"><span class="grip" aria-hidden="true">${GRIP}</span>${thumbHtml(t.img || p.img, p, 64, typeBadge(t.t))}
+          <div class="pmain"><div class="pname"><button type="button" class="linklike" data-info="${t.id}">${esc(t.n)}</button>${t.stamp ? STAR : ''}</div>
+          <div class="pmeta">${t.n === p.name ? '' : esc(p.name) + ' · '}${meta(t, p, t.n === p.name)}</div></div>
+          <div class="pact">${addBtn(t)}</div></div>
+          <div class="pextra">${hoursLine(hoursOn(t, day, p), day)}${bestLine(t)}<div class="plinks">${chipFor(t)}${bookTag(t)}${dishToggle(t)}${gBtn(gUrl(t, p), t.n)}</div></div>
+          ${t.dishes && open ? dishesHtml(t, day) : ''}</div>`;
       }
       const open = !!st.ui.open[p.id] || !!q;
       const plannedHere = ts.filter((t) => (planned[t.id] || []).includes(day)).length;
       const stars = ts.filter((t) => t.stamp).length;
-      return `<div class="pcard multi dragit" data-place="${p.id}"><div class="prow"><span class="grip" aria-hidden="true">${GRIP}</span>${icon}
-        <div class="pmain"><div class="pname">${esc(p.name)}${stars ? STAR : ''}</div>
+      const ph = placeHoursOn(p, day);
+      return `<div class="pcard multi dragit" data-place="${p.id}"><div class="prow"><span class="grip" aria-hidden="true">${GRIP}</span>${thumbHtml(p.img, p, 64, typeBadge(TYPES.includes(p.list) ? p.list : ts[0].t, ts.length))}
+        <div class="pmain"><div class="pname"><button type="button" class="linklike" data-pinfo="${p.id}">${esc(p.name)}</button>${stars ? STAR : ''}</div>
         <div class="pmeta">${esc(p.area)} · ${ts.length} things${plannedHere ? ` · ${plannedHere} on ${esc(dayLabel(day))}` : ''}</div>
         ${open ? '' : `<div class="pmeta">${ts.slice(0, 3).map((t) => esc(t.n)).join(' · ')}${ts.length > 3 ? ' …' : ''}</div>`}</div>
-        <button type="button" class="expbtn" data-exp="${p.id}" aria-expanded="${open}" aria-label="${open ? 'Hide' : 'Show'} things at ${esc(p.name)}">${svg('down', '', 22)}</button></div>
-        ${open ? `<div class="subs" data-place="${p.id}">${ts.map((t) => `<div class="sub dragit" data-thing="${t.id}"><span class="grip" aria-hidden="true">${GRIP}</span>
+        <div class="pact"><button type="button" class="expbtn" data-exp="${p.id}" aria-expanded="${open}" aria-label="${open ? 'Hide' : 'Show'} things at ${esc(p.name)}">${svg('down', '', 22)}</button></div></div>
+        <div class="pextra">${ph ? hoursLine(ph, day) : ''}<div class="plinks">${gBtn(gUrl(null, p), p.name)}</div></div>
+        ${open ? `<div class="subs" data-place="${p.id}">${ts.map((t) => `<div class="sub dragit" data-thing="${t.id}"><div class="subrow"><span class="grip" aria-hidden="true">${GRIP}</span>
+          ${t.img ? thumbHtml(t.img, p, 44) : ''}
           <div class="pmain"><div class="pname" style="font-size:13.5px"><button type="button" class="linklike" data-info="${t.id}">${esc(t.n)}</button>${t.stamp ? STAR : ''}</div>
-          <div class="pmeta">${meta(t, p, false)}</div>${chipFor(t) || bookTag(t) ? `<div style="display:flex;gap:5px;flex-wrap:wrap">${chipFor(t)}${bookTag(t)}</div>` : ''}</div>${addBtn(t)}</div>`).join('')}
+          <div class="pmeta">${meta(t, p, false)}</div></div>
+          <div class="pact">${addBtn(t)}</div></div>
+          <div class="pextra">${hoursLine(hoursOn(t, day, p), day)}${bestLine(t)}<div class="plinks">${chipFor(t)}${bookTag(t)}${dishToggle(t)}${gBtn(gUrl(t, p), t.n)}</div></div>
+          ${t.dishes && st.ui.open['dish:' + t.id] ? dishesHtml(t, day) : ''}</div>`).join('')}
           <button type="button" class="whole" data-addplace="${p.id}">Add ${esc(p.name)} as one stop</button></div>` : ''}</div>`;
-    }).join('');
+    };
+    const out = [];
+    ZL.forEach((z) => {
+      const gs = groups.filter(([p]) => zoneOf(p) === z.id);
+      if (!gs.length) return;
+      const idx = (p) => { const i = z.places.indexOf(p.id); return i < 0 ? 999 : i; };
+      gs.sort((a, b) => idx(a[0]) - idx(b[0]) || a[0].name.localeCompare(b[0].name));
+      const n = gs.reduce((k, g) => k + g[1].length, 0);
+      const collapsed = !!st.ui.zc[z.id] && !q;
+      out.push(`<div class="zhead"><button type="button" data-zt="${z.id}" aria-expanded="${!collapsed}"><span class="zi" aria-hidden="true">${z.icon}</span><span class="zn">${esc(z.name)}</span><span class="zc">${n} thing${n === 1 ? '' : 's'} · ${gs.length} place${gs.length === 1 ? '' : 's'}</span>${svg('down', 'chev', 20)}</button></div>`);
+      if (!collapsed) gs.forEach((g) => out.push(cardFor(g)));
+    });
+    $('#libList').innerHTML = out.join('');
     const sortOpts = { group: { name: 'plan', pull: 'clone', put: false }, sort: false, handle: '.grip', draggable: '.dragit', delay: 120, delayOnTouchOnly: true, fallbackOnBody: true };
     if (libSortable) libSortable.destroy();
     libSortable = Sortable.create($('#libList'), sortOpts);
@@ -336,6 +451,7 @@
         const tags = [];
         if (r.anchor != null) tags.push(`<span class="tag red">${svg('lock')}Fixed ${fmt(r.anchor)}</span>`);
         books.forEach((t) => tags.push(`<span class="tag warn">Book${multi ? ' ' + esc(t.n) : ''}: ${esc(t.book.toLowerCase())}</span>`));
+        ths.filter((t) => t.dishes).forEach((t) => tags.push(`<button type="button" class="tag eatchip" data-info="${t.id}">${svg('bowl')}What to eat · ${t.dishes.length}</button>`));
         r.notes.forEach((nt) => tags.push(`<span class="tag ok">${esc(nt)}</span>`));
         return `<li class="stopwrap" data-stop="${s.id}">${legHtml}
           <div class="stop" data-place="${s.p}">
@@ -636,15 +752,21 @@
     const t = thingById(tid); if (!t) return;
     const p = placeById(t.p) || {};
     const planned = plannedOn()[t.id] || [];
-    const rows = [['Place', esc(p.name) + (p.area ? ' · ' + esc(p.area) : '')], ['Type', esc(t.t)], ['Time needed', t.d ? (t.fx ? '' : 'About ') + dur(t.d) : ''], ['When', esc(whenText(t))]]
+    const th = tripHours((d) => { const h = hoursOn(t, d, p); return h ? hoursText(h) : ''; });
+    const hoursRow = th.length ? `<div class="hlist">${th.map(([d, x]) => `<span class="${x === 'Closed' ? 'cl' : ''}"><b>${esc(d)}</b> ${esc(x)}</span>`).join('')}</div>${t.hrsNote ? `<div class="muted small">${esc(t.hrsNote)}</div>` : ''}` : (t.hrsNote ? esc(t.hrsNote) : '');
+    const rows = [['Place', esc(p.name) + (p.area ? ' · ' + esc(p.area) : '')], ['Type', esc(t.t)], ['Time needed', t.d ? (t.fx ? '' : 'About ') + dur(t.d) : ''], ['When', esc(whenText(t))], ['Opening hours', hoursRow], ['Best time', t.bt ? esc(t.bt) : '']]
       .concat(FIELDS.map(([k, l]) => [l, t[k] ? linkify(k, t[k]) : '']))
       .concat([['Weverse stamp', t.stamp ? 'Yes, a stamp rally site' : ''], ['In your plan', planned.map(dayLabel).join(', ')]])
       .filter((x) => x[1]);
     const src = (t.src || []).map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a>`).join(', ');
+    const hero = t.img || p.img;
     openDlg(`<form method="dialog"><header><h2>${esc(t.n)}${t.stamp ? ' ' + STAR : ''}</h2>${closeBtn}</header><div class="body">
+      ${hero ? `<figure class="hero"><img src="${imgUrl(hero, 500)}" alt="${esc(t.n)}"><figcaption><a href="${imgPage(hero)}" target="_blank" rel="noopener">Photo: Wikimedia Commons</a></figcaption></figure>` : ''}
       ${t.note ? `<p style="margin:0">${esc(t.note)}</p>` : ''}
-      <dl class="kv">${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${v}</dd>`).join('')}${src ? `<dt>From posts</dt><dd>${src}</dd>` : ''}</dl>
-      ${hasXY(p) ? `<a class="btn" style="align-self:flex-start" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.gq || p.lat + ',' + p.lng)}" target="_blank" rel="noopener">${svg('map', '', 18)}Open in Google Maps</a>` : ''}
+      <dl class="kv">${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${v}</dd>`).join('')}${src ? `<dt>Sources</dt><dd>${src}</dd>` : ''}</dl>
+      ${t.dishes ? `<section class="eat"><h3>${svg('bowl', '', 18)}What to eat here</h3>${dishesHtml(t, st.ui.day)}</section>` : ''}
+      <div class="dlg-links">${hasXY(p) ? `<a class="btn" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.gq || p.lat + ',' + p.lng)}" target="_blank" rel="noopener">${svg('map', '', 18)}Open in Google Maps</a>` : ''}<a class="btn" href="${gUrl(t, p)}" target="_blank" rel="noopener">${svg('search', '', 18)}Search Google</a></div>
+      <p class="muted small" style="margin:0">Hours come from Google Maps for early December or from the posts; check closer to the date.</p>
       </div><footer>${isCustom(t) ? `<button type="button" class="btn" id="delThing" style="color:var(--red)">Delete</button>` : ''}<div class="btns"><button type="button" class="btn" id="editThing">Edit details</button><button type="button" class="btn primary" id="addThing">Add to ${esc(dayLabel(st.ui.day))}</button></div></footer></form>`);
     $('#editThing').onclick = () => eventForm(t.id);
     $('#addThing').onclick = () => { dlg.close(); addThings([t.id], st.ui.day); };
@@ -662,10 +784,13 @@
   const showPlace = (pid) => {
     const p = placeById(pid); if (!p) return;
     const ts = things().filter((t) => t.p === pid);
+    const ph = tripHours((d) => { const h = placeHoursOn(p, d); return h ? hoursText(h) : ''; });
     openDlg(`<form method="dialog"><header><h2>${esc(p.name)}</h2>${closeBtn}</header><div class="body">
+      ${p.img ? `<figure class="hero"><img src="${imgUrl(p.img, 500)}" alt="${esc(p.name)}"><figcaption><a href="${imgPage(p.img)}" target="_blank" rel="noopener">Photo: Wikimedia Commons</a></figcaption></figure>` : ''}
       <div class="muted">${esc(p.area)} · ${ts.length} things here</div>
+      ${ph.length ? `<div><div class="small" style="font-weight:600;margin-bottom:4px">Opening hours</div><div class="hlist">${ph.map(([d, x]) => `<span class="${x === 'Closed' ? 'cl' : ''}"><b>${esc(d)}</b> ${esc(x)}</span>`).join('')}</div></div>` : ''}
       <div class="lib-list">${ts.map((t) => `<div class="sub" style="background:#FBF9FD"><div class="pmain"><div class="pname"><button type="button" class="linklike" data-info="${t.id}">${esc(t.n)}</button>${t.stamp ? STAR : ''}</div><div class="pmeta">${t.d ? '~' + dur(t.d) + ' · ' : ''}${esc(whenText(t))}${t.cost ? ' · ' + esc(t.cost) : ''}</div></div></div>`).join('')}</div>
-      ${hasXY(p) ? `<a class="btn" style="align-self:flex-start" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.gq || p.lat + ',' + p.lng)}" target="_blank" rel="noopener">${svg('map', '', 18)}Open in Google Maps</a>` : ''}
+      <div class="dlg-links">${hasXY(p) ? `<a class="btn" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.gq || p.lat + ',' + p.lng)}" target="_blank" rel="noopener">${svg('map', '', 18)}Open in Google Maps</a>` : ''}<a class="btn" href="${gUrl(null, p)}" target="_blank" rel="noopener">${svg('search', '', 18)}Search Google</a></div>
       </div></form>`);
   };
 
@@ -913,6 +1038,8 @@
     if (dayBtn) { st.ui.day = dayBtn.dataset.day; st.ui.gpart = 0; save(); render(); return; }
     const gpb = tg.closest('[data-gpart]'); if (gpb) { st.ui.gpart = +gpb.dataset.gpart; save(); renderGLinks(); return; }
     const f = tg.closest('[data-f]'); if (f) { st.ui.filter = f.dataset.f; save(); renderLib(); return; }
+    const zfb = tg.closest('[data-zf]'); if (zfb) { st.ui.zone = zfb.dataset.zf; save(); renderLib(); return; }
+    const ztb = tg.closest('[data-zt]'); if (ztb) { st.ui.zc[ztb.dataset.zt] = !st.ui.zc[ztb.dataset.zt]; save(); renderLib(); return; }
     const ex = tg.closest('[data-exp]'); if (ex) { st.ui.open[ex.dataset.exp] = !st.ui.open[ex.dataset.exp]; save(); renderLib(); return; }
     const ad = tg.closest('[data-add]'); if (ad) { addThings([ad.dataset.add], st.ui.day); return; }
     const ap = tg.closest('[data-addplace]'); if (ap) { addPlace(ap.dataset.addplace, st.ui.day); return; }
@@ -973,6 +1100,17 @@
     if (li && markers[li.dataset.place]) { const el = markers[li.dataset.place].getElement(); if (el) el.querySelector('.pin').classList.add('hot'); }
   });
   $('#stops').addEventListener('mouseleave', () => $$('.pin.hot').forEach((x) => x.classList.remove('hot')));
+
+  /* ---------------- plan update offer ---------------- */
+  if (planUpdate) {
+    $('#updBar').hidden = false;
+    $('#updLoad').onclick = () => {
+      commit(() => { st.plan = fresh().plan; st.base = D.planRev; });
+      st.touched = false; save();
+      $('#updBar').hidden = true; toast('Loaded the updated plan. Undo brings yours back.', true);
+    };
+    $('#updKeep').onclick = () => { st.base = D.planRev; save(); $('#updBar').hidden = true; };
+  }
 
   /* ---------------- start ---------------- */
   initMap();
