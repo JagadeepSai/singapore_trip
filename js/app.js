@@ -462,7 +462,7 @@
       const multiTransit = st.ui.travel === 'transit' && c.length > 2;
       note.hidden = !multiTransit;
       const flg = multiTransit ? 'w' : { walking: 'w', transit: 'r', driving: 'd' }[st.ui.travel];
-      const q = (p) => encodeURIComponent(p.gq || p.lat + ',' + p.lng);
+      const q = (p) => encodeURIComponent(p.lat + ',' + p.lng);
       const src = `https://maps.google.com/maps?saddr=${q(c[0])}&daddr=${c.slice(1).map(q).join('+to:')}&dirflg=${flg}&hl=en&output=embed`;
       const fr = $('#gframe');
       if (fr.getAttribute('src') !== src) fr.setAttribute('src', src);
