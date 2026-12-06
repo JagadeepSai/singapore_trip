@@ -288,13 +288,13 @@
     const x0 = x - size / 2, y0 = y - size / 2, L = [];
     for (let tx = Math.floor(x0 / 256); tx <= Math.floor((x0 + size) / 256); tx++)
       for (let ty = Math.floor(y0 / 256); ty <= Math.floor((y0 + size) / 256); ty++)
-        L.push(`url(https://a.basemaps.cartocdn.com/rastertiles/voyager/${z}/${tx}/${ty}.png) ${Math.round(tx * 256 - x0)}px ${Math.round(ty * 256 - y0)}px / 256px 256px no-repeat`);
+        L.push(`url(https://tile.openstreetmap.org/${z}/${tx}/${ty}.png) ${Math.round(tx * 256 - x0)}px ${Math.round(ty * 256 - y0)}px / 256px 256px no-repeat`);
     return L.join(',');
   };
   const thumbHtml = (path, p, size, badge = '') => {
     if (path) return `<div class="thumb" style="width:${size}px;height:${size}px"><img src="${imgUrl(path, 250)}" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('none');this.remove()">${badge}</div>`;
     const bg = tileBg(p, size);
-    if (bg) return `<div class="thumb map" style="width:${size}px;height:${size}px;background:${bg}" title="Map of the spot"><span class="pin"></span>${badge}</div>`;
+    if (bg) return `<div class="thumb map" style="width:${size}px;height:${size}px;background:${bg}" title="Map © OpenStreetMap contributors"><span class="pin"></span>${badge}</div>`;
     return `<div class="thumb none" style="width:${size}px;height:${size}px">${badge}</div>`;
   };
   const gUrl = (t, p) => {
@@ -514,8 +514,8 @@
   const initMap = () => {
     map = L.map('map', { zoomControl: false, attributionControl: true }).setView([1.29, 103.85], 13);
     L.control.zoom({ position: 'topright' }).addTo(map);
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-      maxZoom: 19, subdomains: 'abcd', attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
     }).addTo(map);
     layer = L.layerGroup().addTo(map);
   };
@@ -890,7 +890,7 @@
       if (pickMap) { pickMap.remove(); pickMap = null; }
       setTimeout(() => {
         pickMap = L.map('pickMap', { zoomControl: true, attributionControl: true }).setView([1.29, 103.85], 12);
-        L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', { subdomains: 'abcd', maxZoom: 19, attribution: '&copy; OpenStreetMap &copy; CARTO' }).addTo(pickMap);
+        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap contributors' }).addTo(pickMap);
         pickMap.on('click', (e) => setPin(e.latlng.lat, e.latlng.lng));
       }, 60);
       const parseLink = (s) => {

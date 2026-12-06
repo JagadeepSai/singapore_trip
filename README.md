@@ -10,6 +10,6 @@ A day-by-day planner for a BTS THE CITY ARIRANG trip to Singapore, 19–23 Dec 2
 - **Saving**: the plan saves in your browser. Share & export makes a share link, a text copy or a backup file.
 - **Spreadsheet** (`sheet.html`): the trip sheet (day plan, to book, free events, food and tips, routes and Maps lists) opens right on the site, with tabs, search and filters. It reads `data/singapore-bts-trip.xlsx` in the browser, so replacing that file updates the page. You can also download the file or open it in Excel Online. Flight details are left out of this public copy.
 
-Plain HTML, CSS and JavaScript; no build step. Map tiles © OpenStreetMap contributors © CARTO, walking routes from the FOSSGIS routing service, place search from OpenStreetMap Nominatim. Photos are from Wikimedia Commons (credited in each item's details). Hours come from Google Maps for early December 2026 or from the posts. Leaflet, SortableJS and SheetJS are included under their licenses in `vendor/`.
+Plain HTML, CSS and JavaScript; no build step. Map tiles © OpenStreetMap contributors, walking routes from the FOSSGIS routing service, place search from OpenStreetMap Nominatim. Photos are from Wikimedia Commons (credited in each item's details). Hours come from Google Maps for early December 2026 or from the posts. Leaflet, SortableJS and SheetJS are included under their licenses in `vendor/`.
 
 Times, prices and dates come from Instagram posts and may change. Check the official pages before you go.
