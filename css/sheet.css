@@ -1,0 +1,83 @@
+/* trip spreadsheet page */
+.sheet-page .brand{color:inherit;text-decoration:none}
+.sheet-page a.btn{text-decoration:none;color:inherit}
+.sheet-page a.btn.primary{color:#fff}
+.sheet-page .short{display:none}
+.sheet-page .top-actions{margin-left:auto}
+.sheet-tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 4px;margin-bottom:12px}
+.sheet-tabs::-webkit-scrollbar{display:none}
+.sheet-tab small{white-space:nowrap}
+
+.sheet-wrap{max-width:1500px;margin:0 auto;padding:18px 24px 40px}
+.sheet-tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:14px}
+.sheet-tools .search{flex:0 1 340px;background:#fff}
+.sheet-tools .chips{flex:1 1 auto}
+.view-seg{box-shadow:none;border:1px solid var(--line2);margin-left:auto}
+
+.sheet-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:18px 18px 8px}
+.sheet-intro{display:grid;gap:4px;margin-bottom:6px}
+.sheet-intro p{margin:0}
+.sheet-intro p:first-child{font-weight:600}
+.sheet-intro p+p{color:var(--muted);font-size:13.5px}
+.sheet-count{margin:8px 0 10px}
+.loading,.sheet-error{padding:40px 10px;text-align:center;color:var(--muted)}
+.sheet-error a{font-weight:600}
+
+.table-scroll{overflow:auto;max-height:calc(100vh - 250px);border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
+table.xs{border-collapse:separate;border-spacing:0;width:100%;font-size:13.5px;line-height:1.45}
+table.xs th,table.xs td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+table.xs td+td,table.xs th+th{border-left:1px solid #F1ECF7}
+table.xs thead th{position:sticky;top:0;z-index:2;background:var(--ink);color:#fff;font-weight:600;font-size:12.5px;letter-spacing:.01em;white-space:nowrap}
+table.xs tbody tr:nth-child(even) td{background:#FCFAFE}
+table.xs tbody tr:hover td{background:#F5F0FC}
+table.xs tr.sub th{background:var(--tint);color:var(--ink);font-size:12.5px;position:static}
+table.xs td.wide{min-width:260px}
+table.xs td.mid{min-width:130px}
+table.xs td.narrow{white-space:nowrap}
+table.xs td.title{font-weight:600}
+table.xs a{word-break:break-word}
+table.xs .links a+a{margin-left:2px}
+table.xs .empty{color:#C9C0D6}
+mark{background:#FFE9A8;color:inherit;border-radius:3px;padding:0 1px}
+
+.lab{display:inline-flex;align-items:center;font-size:12px;font-weight:600;line-height:1;border-radius:999px;padding:5px 9px;white-space:nowrap}
+.lab.orange{background:#FFE3C2;color:#7A3E00}
+.lab.green{background:#D5F0DC;color:#155C2F}
+.lab.blue{background:#D9E8FB;color:#174C85}
+.lab.gray{background:#ECECEC;color:#4A4A4A}
+.lab.purple{background:#EADCFB;color:#4B2386}
+
+.excel-frame{margin-bottom:10px}
+.excel-frame iframe{width:100%;height:calc(100vh - 250px);min-height:480px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.excel-frame p{margin:8px 2px}
+.foot{max-width:1500px;margin:14px auto 0;padding:0 4px}
+
+@media (max-width:980px){
+  .sheet-page .long{display:none}
+  .sheet-page .short{display:inline}
+  .sheet-wrap{padding:12px 12px 40px}
+  .sheet-tools .search{flex:1 1 100%}
+  .view-seg{margin-left:0}
+}
+
+/* phones: each row becomes a card */
+@media (max-width:760px){
+  .sheet-card{padding:14px 12px 4px}
+  .table-scroll{max-height:none;overflow:visible;border:0;border-radius:0}
+  table.xs,table.xs tbody,table.xs tr,table.xs td{display:block;width:100%}
+  table.xs thead{display:none}
+  table.xs tbody tr{border:1px solid var(--line);border-radius:14px;margin:0 0 10px;padding:10px 12px;background:#fff;display:flex;flex-direction:column;align-items:flex-start}
+  table.xs td.lab-cell{order:-2;width:auto}
+  table.xs td.title{order:-1}
+  table.xs tbody tr:nth-child(even) td,table.xs tbody tr:hover td{background:transparent}
+  table.xs td{border:0!important;padding:3px 0;min-width:0!important;white-space:normal!important}
+  table.xs td[data-label]::before{content:attr(data-label);display:block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin-top:4px}
+  table.xs td.title{font-size:15px;padding-top:0}
+  table.xs td.title::before,table.xs td.lab-cell::before{display:none!important}
+  table.xs td.lab-cell{padding:0 0 4px}
+  table.xs td.empty{display:none}
+  table.xs tr.sub{border:0;background:transparent;padding:10px 0 2px;margin:0}
+  table.xs tr.sub th{display:none}
+  table.xs tr.sub th:first-child{display:block;background:transparent;padding:0;border:0;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+  .excel-frame iframe{height:70vh}
+}

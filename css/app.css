@@ -43,8 +43,10 @@ svg{flex:none}
 .btn.icon{width:44px;padding:0}
 .btn:disabled{opacity:.45;cursor:default}
 .menu{position:absolute;right:0;top:52px;z-index:1300;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px rgba(30,21,48,.18);padding:6px;display:flex;flex-direction:column;min-width:240px;z-index:30}
-.menu button,.menu-file{border:0;background:transparent;text-align:left;padding:11px 12px;border-radius:10px;font-size:14px;font-weight:500;cursor:pointer}
-.menu button:hover,.menu-file:hover{background:var(--bg)}
+.menu a{color:inherit;text-decoration:none}
+.top a.btn{color:inherit;text-decoration:none}
+.menu button,.menu a,.menu-file{border:0;background:transparent;text-align:left;padding:11px 12px;border-radius:10px;font-size:14px;font-weight:500;cursor:pointer}
+.menu button:hover,.menu a:hover,.menu-file:hover{background:var(--bg)}
 .menu-file input{display:none}
 .menu .danger{color:var(--red)}
 
