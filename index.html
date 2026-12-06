@@ -62,15 +62,19 @@
       <div class="map-top">
         <div class="map-sum" id="mapSum"></div>
         <div class="seg" role="group" aria-label="Map view">
-          <button type="button" data-view="map" aria-pressed="true">Planner map</button>
-          <button type="button" data-view="google" aria-pressed="false">Google Maps</button>
+          <button type="button" data-view="google" aria-pressed="true">Google Maps</button>
+          <button type="button" data-view="map" aria-pressed="false">Numbered map</button>
         </div>
       </div>
       <div class="map-bottom">
-        <div class="seg small-seg" role="group" aria-label="Travel mode for Google Maps" id="travelSeg">
-          <button type="button" data-mode="walking" aria-pressed="false" title="Walk">Walk</button>
-          <button type="button" data-mode="transit" aria-pressed="true" title="Transit">Transit</button>
-          <button type="button" data-mode="driving" aria-pressed="false" title="Car or taxi">Car</button>
+        <div class="mb-left">
+          <div class="g-note" id="gNote" hidden>Google can't draw MRT routes with several stops, so this shows walking. Each stop's Directions link gives the MRT route.</div>
+          <div class="seg small-seg" role="group" aria-label="Which stops Google Maps shows" id="gParts" hidden></div>
+          <div class="seg small-seg" role="group" aria-label="Travel mode for Google Maps" id="travelSeg">
+            <button type="button" data-mode="walking" aria-pressed="true" title="Walk">Walk</button>
+            <button type="button" data-mode="transit" aria-pressed="false" title="Transit">Transit</button>
+            <button type="button" data-mode="driving" aria-pressed="false" title="Car or taxi">Car</button>
+          </div>
         </div>
         <div class="gm-links" id="gmLinks"></div>
       </div>

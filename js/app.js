@@ -46,7 +46,7 @@
   const fresh = () => {
     const plan = clone(D.plan);
     Object.values(plan).forEach((d) => d.stops.forEach((s) => (s.id = uid())));
-    return { v: 1, plan, custom: { places: [], things: [] }, edits: {}, ui: { day: D.days[0].id, filter: 'All', only: true, q: '', view: 'map', travel: 'transit', open: {} } };
+    return { v: 1, plan, custom: { places: [], things: [] }, edits: {}, ui: { day: D.days[0].id, filter: 'All', only: true, q: '', view: 'google', travel: 'walking', open: {}, gpart: 0 } };
   };
   let st;
   try { st = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { st = null; }
@@ -447,22 +447,32 @@
   const renderGLinks = () => {
     const pts = routePoints();
     $$('#travelSeg button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === st.ui.travel)));
-    if (pts.length < 2) { $('#gmLinks').innerHTML = ''; return; }
+    if (pts.length < 2) { $('#gmLinks').innerHTML = ''; $('#gParts').hidden = true; $('#gNote').hidden = true; if (st.ui.view === 'google' && pts.length === 1) $('#gframe').setAttribute('src', `https://maps.google.com/maps?q=${encodeURIComponent(pts[0].gq || pts[0].lat + ',' + pts[0].lng)}&hl=en&z=15&output=embed`); return; }
     const chunks = [];
     for (let i = 0; i < pts.length - 1; i += 9) chunks.push(pts.slice(i, i + 10));
     $('#gmLinks').innerHTML = chunks.map((c, i) => `<a class="gm-btn" href="${esc(gmUrl(c))}" target="_blank" rel="noopener">${svg('map', '', 18)}${chunks.length > 1 ? `<span class="long">Google Maps, part ${i + 1}</span><span class="short">Part ${i + 1}</span>` : '<span class="long">Open route in Google Maps</span><span class="short">Google Maps</span>'}${svg('open', '', 14)}</a>`).join('');
+    const gp = $('#gParts'), note = $('#gNote');
     if (st.ui.view === 'google') {
-      const c = pts.slice(0, 10);
-      const flg = { walking: 'w', transit: 'r', driving: 'd' }[st.ui.travel];
-      const src = `https://maps.google.com/maps?saddr=${encodeURIComponent(c[0].lat + ',' + c[0].lng)}&daddr=${c.slice(1).map((p) => encodeURIComponent(p.lat + ',' + p.lng)).join('+to:')}&dirflg=${flg}&hl=en&output=embed`;
+      const parts = [];
+      for (let i = 0; i < pts.length - 1; i += 9) parts.push(pts.slice(i, i + 10));
+      const k = Math.min(st.ui.gpart || 0, parts.length - 1);
+      gp.hidden = parts.length < 2;
+      gp.innerHTML = parts.map((c, i) => `<button type="button" data-gpart="${i}" aria-pressed="${i === k}">Stops ${i * 9 + 1}–${i * 9 + c.length}</button>`).join('');
+      const c = parts[k];
+      const multiTransit = st.ui.travel === 'transit' && c.length > 2;
+      note.hidden = !multiTransit;
+      const flg = multiTransit ? 'w' : { walking: 'w', transit: 'r', driving: 'd' }[st.ui.travel];
+      const q = (p) => encodeURIComponent(p.gq || p.lat + ',' + p.lng);
+      const src = `https://maps.google.com/maps?saddr=${q(c[0])}&daddr=${c.slice(1).map(q).join('+to:')}&dirflg=${flg}&hl=en&output=embed`;
       const fr = $('#gframe');
       if (fr.getAttribute('src') !== src) fr.setAttribute('src', src);
-    }
+    } else { gp.hidden = true; note.hidden = true; }
   };
   const setView = (v) => {
     st.ui.view = v; save();
     $$('.map-top .seg button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === v)));
     $('#gframe').hidden = v !== 'google';
+    $('.map-card').classList.toggle('gview', v === 'google');
     $('#map').style.visibility = v === 'google' ? 'hidden' : 'visible';
     renderGLinks();
     if (v === 'map' && map) setTimeout(() => map.invalidateSize(), 50);
@@ -900,7 +910,8 @@
   document.addEventListener('click', (e) => {
     const tg = e.target;
     const dayBtn = tg.closest('.day-tab');
-    if (dayBtn) { st.ui.day = dayBtn.dataset.day; save(); render(); return; }
+    if (dayBtn) { st.ui.day = dayBtn.dataset.day; st.ui.gpart = 0; save(); render(); return; }
+    const gpb = tg.closest('[data-gpart]'); if (gpb) { st.ui.gpart = +gpb.dataset.gpart; save(); renderGLinks(); return; }
     const f = tg.closest('[data-f]'); if (f) { st.ui.filter = f.dataset.f; save(); renderLib(); return; }
     const ex = tg.closest('[data-exp]'); if (ex) { st.ui.open[ex.dataset.exp] = !st.ui.open[ex.dataset.exp]; save(); renderLib(); return; }
     const ad = tg.closest('[data-add]'); if (ad) { addThings([ad.dataset.add], st.ui.day); return; }
@@ -967,6 +978,6 @@
   initMap();
   $('#q').value = st.ui.q || '';
   render();
-  setView(st.ui.view || 'map');
+  setView(st.ui.view || 'google');
   loadShared();
 }
