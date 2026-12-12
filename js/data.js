@@ -196,7 +196,7 @@ window.TRIP = (() => {
     // HarbourFront & Sentosa
     { id: 'sentosaexpress', p: 'vivocity', n: 'Themed Sentosa Express', t: 'BTS', d: 15, op: '07:00', cl: '24:00', from: '2026-12-04', to: '2027-01-03', cost: 'S$4 per entry', note: 'Or walk in over the Sentosa Boardwalk from VivoCity to skip the fare.', src: [S.btsx, S.bandwagon] },
     { id: 'ussday', p: 'uss', n: 'Universal Studios Singapore', t: 'Do', d: 540, cost: 'USS admission', book: 'Not booked', note: 'Eat lunch and dinner inside the park.' },
-    { id: 'lightscape', p: 'uss', n: 'Lightscape', t: 'BTS', stamp: true, d: 30, fx: '19:30', from: '2026-12-04', to: '2027-01-03', where: 'Revenge of the Mummy façade, Ancient Egypt Zone', note: 'From 7:30pm nightly, except 21 Dec, when it starts at 8pm for Night Out. Needs a USS ticket.', src: [S.crappy, S.btsx] },
+    { id: 'lightscape', p: 'uss', n: 'Lightscape', t: 'BTS', stamp: true, d: 15, fx: '19:30', from: '2026-12-04', to: '2027-01-03', where: 'Revenge of the Mummy façade, Ancient Egypt Zone', note: 'From 7:30pm nightly, except 21 Dec, when it starts at 8pm for Night Out. Needs a USS ticket.', src: [S.crappy, S.btsx] },
     { id: 'fireworks', p: 'uss', n: 'Lake Hollywood fireworks', t: 'Do', d: 15, fx: '21:00', dates: ['2026-12-16', '2026-12-17', '2026-12-18', '2026-12-19', '2026-12-20', '2026-12-22', '2026-12-23', '2026-12-24', '2026-12-25', '2026-12-26'], note: '9pm nightly 16–26 Dec except 21 Dec, when they are at 11:45pm for Night Out. Over Lake Hollywood; needs a USS ticket.', src: [{ label: 'HYBE notice', url: 'https://weverse.io/bts/notice/40721' }, S.crappy, S.btsx] },
     { id: 'nightout', p: 'uss', n: 'Night Out @ Universal Studios', t: 'BTS', d: 300, fx: '20:00', early: '90', dates: ['2026-12-21'], cost: 'From S$58 per person (Single or Duo tickets; Visa-exclusive versions too)', book: 'Not booked', bookLink: 'https://www.rwsentosa.com/en/events/bts-the-city-arirang-sg#nightout', where: 'USS Main Entrance', note: 'Separate Night Out ticket needed: day tickets, Annual and Season Passes don\'t get you in, and 21 Dec day tickets can\'t be upgraded. Arrive from 6:30pm for security and to collect the gift with purchase (ticket holder, QR code ready, until midnight). Park opens 8pm. Includes free Fan Village admission (redeem at the Fan Village counter, 16–22 Dec). Night rides on 10 attractions, DJ JAGI, Random Play Dance, fan games, fireworks at 11:45pm. BTS members won\'t attend. No outside food; non-refundable. Getting back: buses to Chinatown and Bugis MRT from Coach Bay A–C, RWS8 shuttle to VivoCity until 3am, Sentosa Express until 1:30am.', src: [S.mothership, S.crappy, S.btsx] },
     { id: 'oceanariumvisit', p: 'oceanarium', n: 'Singapore Oceanarium', t: 'Do', d: 180, cost: 'Ticket' },
@@ -212,9 +212,10 @@ window.TRIP = (() => {
     { id: 'cablecar', p: 'sentosaline', n: 'Themed cable car (Sentosa Line)', t: 'BTS', d: 20, op: '08:45', cl: '22:00', from: '2026-12-04', to: '2027-01-03', cost: 'Ticket required', where: 'Imbiah Lookout, Sensoryscape and Siloso Point', note: 'Free rides 1–20 Dec, 8:45–11am, per @mommylensinsgp.', src: [S.btsx, S.mommy] },
     { id: 'fortsiloso', p: 'siloso', n: 'Fort Siloso and the Skywalk', t: 'Places', d: 60, cost: 'Free' },
     { id: 'hammock', p: 'sensoryscape', n: 'Tape Hammock + Weverse stamp', t: 'BTS', d: 15, op: '07:00', cl: '22:30', from: '2026-12-04', to: '2026-12-31', cost: 'Free', note: 'Pick up a Weverse stamp at Beach Station Guest Services.', src: [S.crappy, S.bandwagon] },
+    { id: 'dronefree', p: 'cbb', n: 'BTS drone show, free view from Central Beach Bazaar', t: 'BTS', d: 10, fx: '20:30', dates: ['2026-12-18', '2026-12-19', '2026-12-20'], cost: 'Free', where: 'Central Beach Bazaar, by Beach Station; look south-east over Palawan Green', note: '1,500 drones over Palawan Beach, 8:30–8:40pm. The Rave & Drone Party around it is ticketed (S$30), but the drones fly high, so you should see them from just outside. It is not an official viewing area, so get there by 8:15pm. From Universal Studios: Sentosa Express from Resorts World Station, two stops to Beach Station.', src: [{ label: 'HYBE notice', url: 'https://weverse.io/bts/notice/40721' }, S.crappy, S.btsx] },
     { id: 'photopoints', p: 'cbb', n: 'Sentosa BTS photo points', t: 'BTS', stamp: true, d: 45, op: '07:00', cl: '22:30', from: '2026-12-04', to: '2026-12-31', cost: 'Free', note: 'Five photo points from Central Beach Bazaar to Palawan Green. Prettier at night: start at Sensoryscape around 7pm and walk to the beaches.', src: [S.deenise, S.crappy, S.bandwagon] },
     { id: 'inflatable', p: 'palawan', n: 'Giant ARIRANG inflatable (about 10 m)', t: 'BTS', d: 20, op: '07:00', cl: '22:30', from: '2026-12-04', to: '2026-12-31', cost: 'Free', note: 'Official notice (4 Dec): closed for maintenance, expected back in mid-December. Check before you go.', src: [S.crappy, S.btsx] },
-    { id: 'drone', p: 'palawan', n: 'Rave & Drone Party', t: 'BTS', d: 300, fx: '17:30', from: '2026-12-18', to: '2026-12-20', cost: 'S$30, or S$45 with lounge bundle', book: 'Not booked', note: 'DJ from 7:30pm; 1,500-drone show 8:30–8:40pm. Visa cards get 10% off. Clashes with staying for the 9pm USS fireworks.', src: [S.crappy, S.btsx] },
+    { id: 'drone', p: 'palawan', n: 'Rave & Drone Party', t: 'BTS', d: 300, fx: '17:30', from: '2026-12-18', to: '2026-12-20', cost: 'S$30, or S$45 with lounge bundle', book: 'Not booked', note: 'DJ from 7:30pm; 1,500-drone show 8:30–8:40pm. Visa cards get 10% off. Your Sun 20 plan watches the drones for free from Central Beach Bazaar instead.', src: [S.crappy, S.btsx] },
     { id: 'skydive', p: 'altitudex', n: 'AltitudeX indoor skydiving', t: 'Do', d: 60, from: '2026-12-04', to: '2026-12-31', cost: 'Paid (price not given)', where: '43 Siloso Beach Walk, #01-01', note: 'BTS THE CITY flight experience, 4–31 Dec: weekdays 11am–9pm, weekends and public holidays 10am–9pm. Flight shows at 12pm and 5pm, 12–23 Dec.', src: [{ label: 'HYBE notice', url: 'https://weverse.io/bts/notice/40721' }, S.crappy] },
     { id: 'altitudecoast', p: 'outpost', n: '1-Altitude Coast BTS tie-in', t: 'Food', d: 75, from: '2026-12-04', to: '2026-12-23', where: 'Rooftop, Level 7, The Outpost Hotel', note: 'Rooftop bar and restaurant above Siloso Beach, part of BTS THE CITY. Mon–Tue 11am–10pm; Wed, Thu & Sun 11am–midnight; Fri–Sat 11am–2am.', src: [{ label: 'HYBE notice', url: 'https://weverse.io/bts/notice/40721' }] },
     // Further out
@@ -273,7 +274,8 @@ window.TRIP = (() => {
     '2026-12-20': { start: '08:15', stops: [
       { p: 'hotel81', th: ['leave'], d: 5 },
       { p: 'vivocity', th: ['sentosaexpress'], d: 15 },
-      { p: 'uss', th: ['ussday', 'lightscape', 'fireworks'], d: 735 },
+      { p: 'uss', th: ['ussday', 'lightscape'], d: 640 },
+      { p: 'cbb', th: ['dronefree'], d: 15 },
       { p: 'hotel81', th: ['back'], d: 10 },
     ] },
     '2026-12-21': { start: '09:30', stops: [
@@ -419,7 +421,7 @@ window.TRIP = (() => {
     dockside: 'Daytime for photos, or golden hour.', onboard: 'Afternoon.', dinnerdeck: 'Sunset seating.', cocktail: 'Late night.', hpvisit: 'Weekday morning, right at opening.',
     luge: 'Before 3pm: quieter and on the cheaper off-peak price.', cablecar: 'Late afternoon into sunset.', fortsiloso: 'Late afternoon, when it is cooler.',
     hammock: 'Around 7pm, when the photo points light up.', photopoints: 'After 7pm, when they are lit.', inflatable: 'Sunset; check it has reopened after maintenance.',
-    drone: 'Get there by 8pm for the 8:30pm drone show.', skydive: 'For the free flight shows, 12pm or 5pm.',
+    drone: 'Get there by 8pm for the 8:30pm drone show.', dronefree: 'Be at Central Beach Bazaar by 8:15pm for a clear view.', skydive: 'For the free flight shows, 12pm or 5pm.',
     beauty: 'Weekday mornings.', eastplaza: 'Morning, before it gets hot.', owa: 'Lunch.', exploriavisit: 'Weekday afternoon.', nbsale: 'Weekday, near opening.',
     heapseng: 'Early morning, for the old-school breakfast crowd.', oldairport: 'Dinner, from 6pm.', prata: 'Breakfast or late-night supper.', kek: 'Dinner from 5pm; book or come early.',
     clementi: 'Breakfast.', adam: 'Late night supper.', laiheng: 'Morning, before it sells out.',
@@ -459,5 +461,5 @@ window.TRIP = (() => {
   });
   places.forEach((pl) => { if (PH[pl.id]) pl.hrs = PH[pl.id]; });
 
-  return { title: 'Singapore BTS trip', subtitle: '19–23 Dec 2026 · BTS THE CITY ARIRANG', hotel: 'hotel81', days, places, things: T, plan, zones, planRev: '2026-12-06d', imgBase: 'https://upload.wikimedia.org/wikipedia/commons/thumb/' };
+  return { title: 'Singapore BTS trip', subtitle: '19–23 Dec 2026 · BTS THE CITY ARIRANG', hotel: 'hotel81', days, places, things: T, plan, zones, planRev: '2026-12-12a', imgBase: 'https://upload.wikimedia.org/wikipedia/commons/thumb/' };
 })();
