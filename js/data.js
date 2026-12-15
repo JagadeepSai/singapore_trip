@@ -14,6 +14,7 @@ window.TRIP = (() => {
   // id: [name, area, lat, lng, list, google maps query]
   const P = {
     hotel81: ['Hotel 81 Chinatown', 'Chinatown', 1.28465, 103.84410, 'Stay', 'Hotel 81 Chinatown, Singapore'],
+    peoplespark: ["People's Park Food Centre", 'Chinatown', 1.28540, 103.84330, 'Food', "People's Park Food Centre, Singapore"],
     changi: ['Changi Airport Terminal 3', 'Changi', 1.35627, 103.98651, 'Other', 'Changi Airport Terminal 3, Singapore'],
     changi2: ['Changi Airport T2 Arrival Hall', 'Changi', 1.35558, 103.98847, 'Other', 'Changi Airport Terminal 2 Arrival Hall, Singapore'],
     jewel: ['Jewel Changi Airport', 'Changi', 1.36021, 103.98976, 'BTS', 'Jewel Changi Airport, Singapore'],
@@ -28,6 +29,7 @@ window.TRIP = (() => {
     esplanade: ['Esplanade – Theatres on the Bay', 'Marina Bay', 1.28979, 103.85582, 'BTS', 'Esplanade Theatres on the Bay, Singapore'],
     merlion: ['Merlion Park', 'Marina Bay', 1.28680, 103.85445, 'Places', 'Merlion Park, Singapore'],
     laupasat: ['Lau Pa Sat', 'Raffles Place', 1.28051, 103.85038, 'Food', 'Lau Pa Sat, Singapore'],
+    rasapura: ['Rasapura Masters (Marina Bay Sands)', 'Marina Bay', 1.28370, 103.85930, 'Food', 'Rasapura Masters, Marina Bay Sands, Singapore'],
     rafflespark: ['Raffles Place Park', 'Raffles Place', 1.28418, 103.85151, 'Do', 'Raffles Place Park, Singapore'],
     flyer: ['Singapore Flyer', 'Marina Bay', 1.28930, 103.86314, 'Do', 'Singapore Flyer'],
     f1pit: ['F1 Pit Building', 'Marina Bay', 1.29136, 103.86389, 'Do', 'F1 Pit Building, 1 Republic Blvd, Singapore'],
@@ -48,6 +50,7 @@ window.TRIP = (() => {
     kallang: ['The Kallang (Riverside Walk & OCBC Square)', 'Kallang', 1.30216, 103.87370, 'BTS', 'OCBC Square, Singapore'],
     stadium: ['National Stadium', 'Kallang', 1.30401, 103.87484, 'BTS', 'National Stadium, Singapore'],
     kfc: ['KFC Kallang', 'Kallang', 1.30290, 103.87390, 'Food', 'KFC Kallang Wave Mall, Singapore'],
+    hawkersst: ["Hawkers' Street, Kallang Wave Mall", 'Kallang', 1.30280, 103.87395, 'Food', "Hawkers' Street Kallang Wave Mall, Singapore"],
     parkview: ['Parkview Square', 'Bugis', 1.30039, 103.85775, 'BTS', 'Parkview Square, Singapore'],
     citysquare: ['City Square Mall', 'Farrer Park', 1.31145, 103.85616, 'BTS', 'City Square Mall, Singapore'],
     scape: ['*SCAPE', 'Orchard', 1.30106, 103.83566, 'BTS', '*SCAPE, Orchard Link, Singapore'],
@@ -60,6 +63,7 @@ window.TRIP = (() => {
     vivocity: ['VivoCity', 'HarbourFront', 1.26471, 103.82317, 'Shop', 'VivoCity, Singapore'],
     uss: ['Universal Studios Singapore', 'Sentosa', 1.25652, 103.82142, 'Do', 'Universal Studios Singapore'],
     oceanarium: ['Singapore Oceanarium', 'Sentosa', 1.25832, 103.82051, 'Do', 'Singapore Oceanarium, Sentosa'],
+    feastweave: ['FEAST at WEAVE', 'Sentosa', 1.25650, 103.82020, 'Food', 'FEAST at WEAVE, Resorts World Sentosa, Singapore'],
     rwcc: ['Resorts World Convention Centre', 'Sentosa', 1.25723, 103.81902, 'BTS', 'Resorts World Convention Centre, Singapore'],
     albatross: ['Royal Albatross', 'Sentosa', 1.25890, 103.81990, 'BTS', 'Royal Albatross, Sentosa'],
     hpvisions: ['Harry Potter: Visions of Magic', 'Sentosa', 1.25642, 103.82009, 'Do', 'Harry Potter: Visions of Magic, Singapore'],
@@ -120,7 +124,7 @@ window.TRIP = (() => {
     { id: 'poke', p: 'jewel', n: 'PokéXciting! at Jewel', t: 'Do', d: 20, to: '2027-01-31', cost: 'Free', where: 'Forest Valley and the shopping corridors', note: 'Pokémon 30th-anniversary zones: find all 34 Pokémon in Forest Valley, and finish the Trading Card Game Quiz Rally for a 30th Anniversary postcard. Jewel-only merch (umbrella, plush toys, bottles) from S$9.90 with a qualifying spend.', src: [S.boss, { label: 'Alvinology', url: 'https://alvinology.com/2026/11/24/jewel-changi-airport-welcomes-christmas-with-bts-light-show-pokemon-30th-anniversary-celebrations-and-festive-pop-ups/' }, { label: 'Changi Festive Village', url: 'https://www.changiairport.com/cfv2026' }] },
     { id: 'earlycheckin', p: 'jewel', n: 'Early check-in or bag storage', t: 'Other', d: 15, cost: 'Check-in is free; bag storage S$11 under 10 kg, S$16 over 10 kg, S$19 extra large (per 24 hours)', where: 'Jewel Level 1', note: "For arriving with your bags after checking out. Singapore Airlines lets you check in at Jewel's Early Check-in Lounge 3–24 hours before departure (open 8am–11:59pm daily). Other airlines there include Scoot (3–18 hours), AirAsia and Jetstar (3–12 hours) and Air India (same day, 12–3:30pm). Anyone else can leave bags at Smarte Carte bag storage next to it, open 24 hours. Jewel has no GST refund counter, so keep anything you are claiming GST on in your hand luggage.", src: [{ label: 'Early check-in', url: 'https://www.changiairport.com/en/fly/departure-guide/early-check-in-services.html' }, { label: 'Bag storage', url: 'https://www.changiairport.com/en/airport-guide/facilities-and-services/baggage-storage.html' }] },
     { id: 'jeweltour', p: 'jewel', n: 'Discover Jewel guided tour', t: 'Do', d: 90, fx: '14:00', dates: ['2026-12-19', '2026-12-23'], cost: 'From S$65 (includes Canopy Park entry)', book: 'Not booked', where: 'Meet at the Jewel Concierge, Level 1', note: 'A 1.5-hour walk through the architecture and engineering of Jewel, on Wednesdays and Saturdays at 2pm. Minimum 4 people; no cancellations or refunds.', src: [{ label: 'Pelago', url: 'https://www.pelago.com/en-SG/activity/pt8f3zdw7-discover-changi-jewel-singapore/' }] },
-    { id: 'jewellunch', p: 'jewel', n: 'Lunch at Jewel', t: 'Food', d: 45, where: 'Restaurants and food courts across Jewel', note: 'Eat near Level 2 so the Starbucks BTS flagship (#02-204) is right there afterwards.' },
+    { id: 'jewellunch', p: 'jewel', n: 'Lunch at Food Republic (Jewel B2)', t: 'Food', d: 45, cost: 'Food-court prices', where: '#B2-238 to 240, Basement 2', note: 'The cheapest sit-down meal in Jewel: about 20 local stalls, four of them Michelin Bib Gourmand names, open 8am–11pm in the public area. Then go up to Level 2 for the Starbucks BTS flagship (#02-204).', src: [{ label: 'eatbook.sg', url: 'https://eatbook.sg/food-republic-jewel-changi/' }, { label: 'HungryGoWhere', url: 'https://hungrygowhere.com/food-news/food-republic-jewel-changi-airport/' }] },
     { id: 'split', p: 'jewel', n: 'Split up: Terminal 2 and Terminal 3', t: 'Other', d: 5, fx: '16:30', cost: 'Free', note: 'Friends flying from Terminal 2 walk over the Level 3 link bridge (5–10 min) and check in by about 4:40pm. Everyone on the 8pm flight walks to Terminal 3 over the Level 2 link bridge (5–10 min).' },
     { id: 'pokecenter', p: 'jewel', n: 'Pokémon Center Singapore', t: 'Shop', d: 20, where: '#04-201/202', note: 'Reopened on 1 July 2026 with Singapore-inspired interiors and Singapore-only merch, such as Pokémon Center SINGAPORE strap keychains (S$20) and magnets (S$14).', src: [{ label: 'Pokémon Singapore', url: 'https://asia-press.portal-pokemon.com/press-release/pokemon-center-singapore-to-reopen-on-1-july-with-revitalised-unique-interior/' }] },
     { id: 'souvenirs', p: 'jewel', n: 'Singapore souvenirs and snacks', t: 'Shop', d: 30, where: 'GIFT by Changi Airport (Level 4); Bengawan Solo (#01-228/229); Irvins (B2-248/249/250); Supermama (#02-207); Best of Singapore Brands (Level 1 East)', note: "GIFT by Changi Airport is the airport's own shop, with Changi merch and work by local designers. Bengawan Solo for kueh and cookies, Irvins for salted egg chips, Supermama for Singapore-themed designs.", src: [{ label: 'Changi Airport', url: 'https://nowboarding.changiairport.com/discover-changi/8-singapore-snacks-and-souvenirs-in-changi-airport-and-jewel.html' }] },
@@ -184,7 +188,7 @@ window.TRIP = (() => {
     { id: 'lockers', p: 'kallang', n: 'Grab a locker', t: 'Other', d: 15, cost: 'S$6 for 6 hrs (S$10 large)', note: 'Pay by card, Apple Pay or EZ-Link. First come, first served. Closest to the stadium: the overhead bridge from Kallang MRT and Carpark E.' },
     { id: 'feelalive', p: 'kallang', n: 'Feel Alive Zone', t: 'BTS', stamp: true, d: 60, op: '12:00', cl: '20:00', from: '2026-12-09', to: '2026-12-22', cost: 'Free', where: 'Stadium Riverside Walk', note: 'Fan Chant, Recharge and Groove studios, plus a photo zone.', src: [S.mothership, S.bandwagon] },
     { id: 'sphere', p: 'kallang', n: 'ARIRANG Sphere', t: 'BTS', d: 20, op: '07:00', cl: '22:00', from: '2026-12-08', to: '2026-12-22', cost: 'Free', where: 'OCBC Square (near Stadium MRT Exit A)', src: [S.bandwagon, S.crappy] },
-    { id: 'concert', p: 'stadium', n: 'BTS concert', t: 'BTS', d: 180, fx: '19:00', dates: ['2026-12-22'], note: 'Expect crowds at Stadium MRT afterwards; Kallang MRT is about a 15-minute walk.' },
+    { id: 'concert', p: 'stadium', n: 'BTS concert', t: 'BTS', d: 180, fx: '19:00', dates: ['2026-12-22'], note: 'No outside food or drinks. An empty non-glass bottle is allowed (refill inside), and food is sold inside. Expect crowds at Stadium MRT afterwards; Kallang MRT is about a 15-minute walk.', src: [{ label: 'The Kallang', url: 'https://www.thekallang.com.sg/events/bts-world-tour-arirang-singapore' }] },
     { id: 'roof', p: 'stadium', n: 'National Stadium roof light-up', t: 'BTS', d: 15, op: '19:30', from: '2026-12-08', to: '2026-12-22', cost: 'Free', note: 'Selected nights only.', src: [S.bandwagon] },
     { id: 'kfcparty', p: 'kfc', n: 'KFC Purple Hour Party', t: 'BTS', d: 90, dates: ['2026-12-16'], cost: 'From S$29.90', book: 'Skip', note: 'Before you land.', src: [S.boss] },
     // Bugis / Orchard
@@ -208,7 +212,7 @@ window.TRIP = (() => {
     // HarbourFront & Sentosa
     { id: 'sentosaexpress', p: 'vivocity', n: 'Themed Sentosa Express', t: 'BTS', d: 15, op: '07:00', cl: '24:00', from: '2026-12-04', to: '2027-01-03', cost: 'S$4 per entry', note: 'If the queue for the themed train is long, take the S$1 RWS8 bus from outside VivoCity instead, or walk in over the Sentosa Boardwalk for free. Rides inside Sentosa and back to VivoCity are free.', src: [S.btsx, S.bandwagon] },
     { id: 'rws8', p: 'vivocity', n: 'RWS8 bus to Resorts World (S$1)', t: 'Other', d: 10, op: '05:15', cl: '23:45', cost: 'S$1 into Sentosa (cash or card, Sentosa entry included); free back to HarbourFront', where: 'Bus stop 14141 outside VivoCity (HarbourFront MRT Exit C); drops you at Resorts World Sentosa, below WEAVE', note: 'Cheaper than the S$4 Sentosa Express and goes straight to Resorts World, for Universal Studios (Sun 20) and the Oceanarium (Mon 21). Buses every 5–10 minutes, about 5:15am–11:45pm. On the island, the Sentosa Express is free (Resorts World to Beach Station), and rides back to HarbourFront are free on both RWS8 and the Sentosa Express.', src: [{ label: 'Land Transport Guru', url: 'https://landtransportguru.net/busrws8/' }, { label: 'Resorts World Sentosa', url: 'https://www.rwsentosa.com/en/about/getting-here/more-ways-to-get-to-rws' }] },
-    { id: 'ussday', p: 'uss', n: 'Universal Studios Singapore', t: 'Do', d: 540, cost: 'USS admission', book: 'Not booked', note: 'Eat lunch and dinner inside the park.' },
+    { id: 'ussday', p: 'uss', n: 'Universal Studios Singapore', t: 'Do', d: 540, cost: 'USS admission', book: 'Not booked', note: 'Eat lunch and dinner inside the park: no outside food (bags are checked) and no re-entry once you leave. Dishes cost about S$14–20, so have a big breakfast at VivoCity first. Bring an empty bottle to refill.', src: [{ label: 'RWS ticket terms', url: 'https://www.rwsentosa.com/en/play/ticketing-terms-and-conditions' }] },
     { id: 'lightscape', p: 'uss', n: 'Lightscape', t: 'BTS', stamp: true, d: 15, fx: '19:30', from: '2026-12-04', to: '2027-01-03', where: 'Revenge of the Mummy façade, Ancient Egypt Zone', note: 'From 7:30pm nightly, except 21 Dec, when it starts at 8pm for Night Out. Needs a USS ticket.', src: [S.crappy, S.btsx] },
     { id: 'fireworks', p: 'uss', n: 'Lake Hollywood fireworks', t: 'Do', d: 15, fx: '21:00', dates: ['2026-12-16', '2026-12-17', '2026-12-18', '2026-12-19', '2026-12-20', '2026-12-22', '2026-12-23', '2026-12-24', '2026-12-25', '2026-12-26'], note: '9pm nightly 16–26 Dec except 21 Dec, when they are at 11:45pm for Night Out. Over Lake Hollywood; needs a USS ticket.', src: [{ label: 'HYBE notice', url: 'https://weverse.io/bts/notice/40721' }, S.crappy, S.btsx] },
     { id: 'nightout', p: 'uss', n: 'Night Out @ Universal Studios', t: 'BTS', d: 300, fx: '20:00', early: '90', dates: ['2026-12-21'], cost: 'From S$58 per person (Single or Duo tickets; Visa-exclusive versions too)', book: 'Not booked', bookLink: 'https://www.rwsentosa.com/en/events/bts-the-city-arirang-sg#nightout', where: 'USS Main Entrance', note: 'Separate Night Out ticket needed: day tickets, Annual and Season Passes don\'t get you in, and 21 Dec day tickets can\'t be upgraded. Arrive from 6:30pm for security and to collect the gift with purchase (ticket holder, QR code ready, until midnight). Park opens 8pm. Includes free Fan Village admission (redeem at the Fan Village counter, 16–22 Dec). Night rides on 10 attractions, DJ JAGI, Random Play Dance, fan games, fireworks at 11:45pm. BTS members won\'t attend. No outside food; non-refundable. Getting back: buses to Chinatown and Bugis MRT from Coach Bay A–C, RWS8 shuttle to VivoCity until 3am, Sentosa Express until 1:30am.', src: [S.mothership, S.crappy, S.btsx] },
@@ -244,10 +248,17 @@ window.TRIP = (() => {
     { id: 'clementi', p: 'clementi', n: 'Economy bee hoon, siew mai, roti prata, chee cheong fun', t: 'Food', d: 45 },
     { id: 'adam', p: 'adam', n: 'Mutton biryani, char kway teow', t: 'Food', d: 45 },
     { id: 'laiheng', p: 'laiheng', n: 'Teochew kueh', t: 'Food', d: 30, where: '#01-218' },
+    { id: 'rasapura', p: 'rasapura', n: 'Dinner at Rasapura Masters (MBS food court)', t: 'Food', d: 50, cost: 'Noodles from about S$10', where: 'B2 Canal Level, The Shoppes at Marina Bay Sands', note: 'The nearest food court to Gardens by the Bay now that Satay by the Bay has closed (since 1 Oct 2026). About 10–15 minutes on foot from the Supertrees over the Lions Bridge. Open 10am–11pm; a few stalls run 24 hours.', src: [{ label: 'koufu.com.sg', url: 'https://koufu.com.sg/?p=250' }, { label: 'Mothership', url: 'https://mothership.sg/2026/09/satay-by-the-bay-close-down/' }] },
+    { id: 'vivobreakfast', p: 'vivocity', n: 'Breakfast at Kopitiam Food Hall', t: 'Food', d: 30, op: '07:00', cl: '22:00', cost: 'Food-court prices', where: 'VivoCity B2-39', note: 'Kaya toast sets at the Kopi Kiosk and 30+ stalls. Eat properly here: Universal Studios allows no outside food.', src: [{ label: 'eatbook.sg', url: 'https://eatbook.sg/kopitiam-vivocity/' }] },
+    { id: 'feastweave', p: 'feastweave', n: 'FEAST at WEAVE food hall', t: 'Food', d: 45, op: '10:30', cl: '21:30', cost: 'Mains about S$12', where: 'WEAVE Level 2, Resorts World Sentosa', note: 'A cheaper lunch than the restaurants at Resorts World: 10 stalls (laksa, pho, nasi lemak, char kway teow), ordered at kiosks. Resorts World is cashless, so pay by card or phone.', src: [{ label: 'eatbook.sg', url: 'https://eatbook.sg/feast-at-weave/' }, { label: 'bykido', url: 'https://www.bykido.com/blogs/restaurants-and-f-b-in-singapore/feast-the-new-food-hall-at-weave' }] },
+    { id: 'hawkersst', p: 'hawkersst', n: "Early dinner at Hawkers' Street", t: 'Food', d: 45, op: '08:30', cl: '21:30', cost: 'Hawker prices', where: '#02-16 Kallang Wave Mall (linked to Stadium MRT)', note: 'Opened 11 Dec 2026: 16 hawker brands and 478 seats. Eat by about 5pm, before the pre-concert crowd; no outside food is allowed in the stadium.', src: [{ label: 'Miss Lobang', url: 'https://www.misslobang.com/article/hawkers-street-kallang-wave-mall-dec-2026' }, { label: 'Little Big Red Dot', url: 'https://littlebigreddot.com/?p=34665' }] },
+    { id: 'peoplespark', p: 'peoplespark', n: "People's Park Food Centre (next to the hotel)", t: 'Food', d: 40, cost: 'Hawker prices', where: '32 New Market Road', note: 'The closest hawker centre to Hotel 81 Chinatown, for a quick cheap meal when time is short. Each stall keeps its own hours; many run late morning to about 9–10pm.', src: [{ label: 'eatbook.sg', url: 'https://eatbook.sg/peoples-park-food/' }] },
     // Islandwide & tips (no fixed place)
     { id: 'stamprally', p: 'anywhere', n: 'Weverse stamp rally', t: 'BTS', d: 0, from: '2026-12-01', to: '2026-12-31', note: '14 missions, marked ★ here: Jewel Welcome Experience, Supertrees, Kallang Feel Alive Zone, New Bahru, Dance Mirror, Fan Village, Sentosa photo points, Art Trail (no ticket needed for the stamp), Mandai East Plaza, Orchard Central Holiday Escape, USS Lightscape, Zouk Party in the City, and two at ARMY MADANG (the Samsung Galaxy and Visa booths). Complete 5 or more for the SINGAPORE Special Badge. Use the Stamp Rally filter on the Weverse Go map.', src: [{ label: 'Stamp rally notice', url: 'https://weverse.io/bts/notice/41311' }, { label: 'HYBE notice', url: 'https://weverse.io/bts/notice/40721' }, S.purply2, S.crappy] },
     { id: 'breadtalk', p: 'anywhere', n: 'BreadTalk & Toast Box BTS items', t: 'Food', d: 15, from: '2026-12-04', to: '2026-12-31', note: 'At every store. Main BreadTalk stores: Raffles City (B1-44A), Tampines Mall and VivoCity (B2-50). Main Toast Box stores: ION Orchard (B4-03D), the Toast Box Coffee House at 58 Seng Poh Rd (Tiong Bahru) and VivoCity (B2-54).', src: [{ label: 'HYBE notice', url: 'https://weverse.io/bts/notice/40721' }] },
     { id: 'mrcoconut', p: 'anywhere', n: 'Mr. Coconut coconut shake', t: 'Food', d: 15 },
+    { id: 'foodpack', p: 'anywhere', n: 'Food to pack from India', t: 'Other', d: 0, note: 'Bag snacks: khakhra, chikki, roasted chana or makhana, biscuits, nuts, protein bars. Room meals: cup noodles, instant poha or upma cups, oats (Hotel 81 rooms have a kettle, tea and coffee, and free bottled water; only some have a mini fridge). Limits: 5 kg of processed food per person; no meat products from India (India is not an approved source); no eggs; fruit and vegetables only in hand-carry amounts. Chewing gum is banned.', src: [{ label: 'Singapore Food Agency', url: 'https://www.sfa.gov.sg/bringing-food-for-personal-use-from-overseas/list-of-food--food-products-allowed' }, { label: 'Singapore Customs', url: 'https://www.customs.gov.sg/businesses/importing-goods/controlled-and-prohibited-goods-for-import/' }, { label: 'Hotel 81', url: 'https://wwhotels.com/hotel-81/chinatown' }] },
+    { id: 'foodtips', p: 'anywhere', n: 'Food money tips', t: 'Other', d: 0, note: 'Hawker dishes cost about S$4–8; Universal Studios about S$14–20 a dish. Sit-down restaurants add 10% service and 9% GST (the "++"); hawker stalls do not. Cards and phone pay work at food courts, malls and Resorts World (cashless); keep some cash for hawker stalls. UPI only works where the QR supports it, so turn on UPI International before you fly. Carry an empty bottle and tissue packets.', src: [{ label: 'UPI in Singapore guide', url: 'https://www.oxigenwallet.com/upi/upi-in-singapore/' }] },
     { id: 'onigiri', p: 'anywhere', n: '7-Eleven onigiri squishy', t: 'Shop', d: 5, note: 'Free squishy when you buy 2 onigiri at participating 7-Eleven stores. Limited time.' },
     { id: 'helloride', p: 'anywhere', n: 'HelloRide BTS bicycle', t: 'BTS', d: 60, from: '2026-12-01', to: '2026-12-31', cost: 'Bike hire fee', note: "The main post's itinerary rides one along the Marina Bay waterfront for the light-up.", src: [S.mothership, S.crappy] },
     { id: 'birthday', p: 'anywhere', n: 'December birthday perks', t: 'Other', d: 0, note: 'Wild Wild Wet free entry (December-born, limited daily slots); free birthday-month entry with a paying adult at Bird Paradise, River Wonders, Rainforest Wild Asia, and Singapore Zoo (WildPass members); Jewel Canopy Park (Changi Rewards members); Lee Kong Chian Natural History Museum perk.' },
@@ -277,7 +288,9 @@ window.TRIP = (() => {
       { p: 'maxwell', th: ['maxwelllunch'], d: 40 },
       { p: 'smithst', th: ['lion'], d: 30 },
       { p: 'hotel81', th: ['rest'], d: 170 },
-      { p: 'gardens', th: ['cloudforest', 'borealis', 'supertrees'], d: 310 },
+      { p: 'gardens', th: ['cloudforest'], d: 150 },
+      { p: 'rasapura', th: ['rasapura'], d: 50 },
+      { p: 'gardens', th: ['borealis', 'supertrees'], d: 45 },
       { p: 'helix', th: ['arired'], d: 30 },
       { p: 'esplanade', th: ['btsbench'], d: 20 },
       { p: 'merlion', th: ['merlionvisit'], d: 20 },
@@ -286,7 +299,7 @@ window.TRIP = (() => {
     ] },
     '2026-12-20': { start: '08:15', stops: [
       { p: 'hotel81', th: ['leave'], d: 5 },
-      { p: 'vivocity', th: ['rws8', 'sentosaexpress'], d: 15 },
+      { p: 'vivocity', th: ['vivobreakfast', 'rws8', 'sentosaexpress'], d: 45 },
       { p: 'uss', th: ['ussday', 'lightscape'], d: 640 },
       { p: 'cbb', th: ['dronefree'], d: 15 },
       { p: 'hotel81', th: ['back'], d: 10 },
@@ -311,7 +324,9 @@ window.TRIP = (() => {
       { p: 'gallery', th: ['popup', 'arttrail', 'gallerymenus'], d: 210 },
       { p: 'museum', th: ['dancemirror'], d: 30 },
       { p: 'hotel81', th: ['rest2'], d: 60 },
-      { p: 'kallang', th: ['lockers', 'feelalive', 'sphere'], d: 150 },
+      { p: 'kallang', th: ['lockers', 'feelalive'], d: 80 },
+      { p: 'hawkersst', th: ['hawkersst'], d: 45 },
+      { p: 'kallang', th: ['sphere'], d: 20 },
       { p: 'stadium', th: ['concert'], d: 180 },
       { p: 'hotel81', th: ['back'], d: 10 },
     ] },
@@ -332,11 +347,11 @@ window.TRIP = (() => {
   // ---------- Areas: groups for Things to do ----------
   const zones = [
     { id: 'airport', name: 'Changi Airport & Jewel', icon: '✈️', places: ['changi2', 'changi', 'jewel'] },
-    { id: 'chinatown', name: 'Chinatown & Tanjong Pagar', icon: '🏮', places: ['hotel81', 'ctmarket', 'smithst', 'buddha', 'maxwell', 'amoy', 'amara', 'myeong', 'jianbo', 'jixiang'] },
-    { id: 'marina', name: 'Marina Bay & CBD', icon: '🌉', places: ['gardens', 'helix', 'esplanade', 'merlion', 'laupasat', 'rafflespark', 'flyer', 'f1pit', 'msp', 'suntec'] },
+    { id: 'chinatown', name: 'Chinatown & Tanjong Pagar', icon: '🏮', places: ['hotel81', 'peoplespark', 'ctmarket', 'smithst', 'buddha', 'maxwell', 'amoy', 'amara', 'myeong', 'jianbo', 'jixiang'] },
+    { id: 'marina', name: 'Marina Bay & CBD', icon: '🌉', places: ['gardens', 'rasapura', 'helix', 'esplanade', 'merlion', 'laupasat', 'rafflespark', 'flyer', 'f1pit', 'msp', 'suntec'] },
     { id: 'civic', name: 'Civic District, Clarke Quay & Bugis', icon: '🏛️', places: ['gallery', 'museum', 'acm', 'chijmes', 'raffleshotel', 'fairmont', 'funan', 'cqcentral', 'zouk', 'mett', 'newbahru', 'parkview', 'citysquare', 'heapseng'] },
-    { id: 'sentosa', name: 'Sentosa & HarbourFront', icon: '🎢', places: ['vivocity', 'uss', 'oceanarium', 'rwcc', 'albatross', 'hpvisions', 'luge', 'sentosaline', 'siloso', 'sensoryscape', 'cbb', 'palawan', 'altitudex', 'outpost'] },
-    { id: 'kallang', name: 'Kallang (concert) & the east', icon: '🏟️', places: ['kallang', 'stadium', 'kfc', 'oldairport', 'nb', 'expo'] },
+    { id: 'sentosa', name: 'Sentosa & HarbourFront', icon: '🎢', places: ['vivocity', 'uss', 'oceanarium', 'rwcc', 'feastweave', 'albatross', 'hpvisions', 'luge', 'sentosaline', 'siloso', 'sensoryscape', 'cbb', 'palawan', 'altitudex', 'outpost'] },
+    { id: 'kallang', name: 'Kallang (concert) & the east', icon: '🏟️', places: ['kallang', 'stadium', 'hawkersst', 'kfc', 'oldairport', 'nb', 'expo'] },
     { id: 'orchard', name: 'Orchard Road', icon: '🛍️', places: ['ion', 'wisma', 'ngeeann', 'orchardcentral', 'orchardgateway', 'scape', 'botanic', 'adam'] },
     { id: 'further', name: 'Further out', icon: '🌿', places: ['mandai', 'exploria', 'prata', 'kek', 'clementi', 'laiheng'] },
     { id: 'anywhere', name: 'Islandwide & tips', icon: '📍', places: ['anywhere'] },
@@ -391,6 +406,7 @@ window.TRIP = (() => {
     chageet2: 'Sat-Wed 07:00-23:00', altitudecoast: 'Sat 11:00-02:00; Sun,Wed 11:00-24:00; Mon-Tue 11:00-22:00', newbahrufood: 'Sat-Sun 09:00-21:00; Mon 12:00-21:00; Tue-Wed 09:00-21:00',
     kaya: 'Sat-Wed 08:00-20:00', spicywife: 'Sat-Sun closed; Mon-Wed 10:45-14:30', starbucks: 'Sat 24h; Sun 00:00-23:00; Mon-Wed 07:30-23:00', yu: 'Sat-Wed 10:00-22:00',
     vortex: 'Sat-Wed 10:00-22:00', forestvalley: 'Sat-Wed 24h', canopy: 'Sat-Sun 10:00-22:00; Mon-Wed 10:00-21:00', ces: 'Sat-Sun 10:00-20:00; Mon-Wed 11:00-20:00',
+    rasapura: 'Sat-Wed 10:00-23:00', vivobreakfast: 'Sat-Wed 07:00-22:00', feastweave: 'Sat-Wed 10:30-21:30', hawkersst: 'Sat-Wed 08:30-21:30',
     butterfly: 'Sat-Wed 24h', slide: 'Sat-Wed 12:00-22:30', rws8: 'Sat-Wed 05:15-23:45', cfv: 'Sat-Wed 24h', movie: 'Sat-Wed 24h', earlycheckin: 'Sat-Wed 08:00-23:59', pokecenter: 'Sat-Wed 10:00-22:00', souvenirs: 'Sat-Wed 10:00-22:00', giftland: 'Sat-Wed 10:00-22:00', fortsiloso: 'Sat-Wed 09:00-22:00', ussday: 'Sat 10:00-18:00; Sun-Wed 10:00-20:00', hpvisit: 'Sat-Wed 11:00-22:00',
     skydive: 'Sat-Sun 10:00-21:00; Mon-Wed 11:00-21:00', owa: 'Sat-Wed 08:00-21:00', photoism2: 'Sat-Wed 10:00-22:00', longbar: 'Sat 11:00-23:30; Sun-Wed 11:00-22:30',
     charles: 'Sat-Wed 10:00-22:00', twg: 'Sat-Wed 10:00-22:00', lovebonito: 'Sat-Wed 10:00-22:00', rockfish: 'Sat-Wed 10:00-22:00', yakun: 'Sat-Wed 07:30-22:00', oldchangkee: 'Sat-Sun 10:00-22:00; Mon-Wed 10:00-21:00',
@@ -433,7 +449,7 @@ window.TRIP = (() => {
     longbar: 'Afternoon, before the evening queue.', gardenmarket: 'Morning, before the crowds.', funanvisit: 'Any time; weekdays are calmer.', messagezone: 'Afternoon.', encore: 'After the concert.',
     xmasstory: 'After dark.', newbahru: 'Late morning on a weekday; the bubble show runs every 30 minutes.',
     lockers: 'Hours before the show; they run out fast on concert days.', feelalive: 'Early afternoon, before the concert crowds arrive.', sphere: 'Daytime for photos, or after dark when it glows.',
-    concert: 'Get to The Kallang early for lockers, merch and the photo spots.', roof: 'After 7:30pm.', kfcparty: '',
+    concert: 'Get to The Kallang early for lockers, merch and the photo spots.', hawkersst: 'By about 5pm, before the pre-concert rush.', rasapura: 'About 7–8pm, between Cloud Forest and the 9:05pm Borealis show.', roof: 'After 7:30pm.', kfcparty: '',
     photoism1: 'Weekday afternoon.', photoism2: 'Weekday afternoon.', mural: 'Daytime for photos.', escape: 'Weekday afternoon.', butterbear: 'Weekday afternoon.',
     orchardlights: 'After dark; "Snowfall" is at 8pm and 9pm.', charles: 'Weekday mornings; weekends are busy.', twg: 'Afternoon tea time.', lovebonito: 'Weekday mornings.', rockfish: 'Weekday mornings.',
     yakun: 'Breakfast or an afternoon break.', oldchangkee: 'Any time, as a snack.', hptree: 'Get there 10 minutes before a show.', miniso: 'Weekday mornings.', avengers: 'Daytime.', glow: 'After 7:30pm.',
@@ -483,5 +499,5 @@ window.TRIP = (() => {
   });
   places.forEach((pl) => { if (PH[pl.id]) pl.hrs = PH[pl.id]; });
 
-  return { title: 'Singapore BTS trip', subtitle: '19–23 Dec 2026 · BTS THE CITY ARIRANG', hotel: 'hotel81', days, places, things: T, plan, zones, planRev: '2026-12-15d', imgBase: 'https://upload.wikimedia.org/wikipedia/commons/thumb/' };
+  return { title: 'Singapore BTS trip', subtitle: '19–23 Dec 2026 · BTS THE CITY ARIRANG', hotel: 'hotel81', days, places, things: T, plan, zones, planRev: '2026-12-15e', imgBase: 'https://upload.wikimedia.org/wikipedia/commons/thumb/' };
 })();
