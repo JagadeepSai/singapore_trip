@@ -120,6 +120,8 @@ window.TRIP = (() => {
     { id: 'poke', p: 'jewel', n: 'PokéXciting! at Jewel', t: 'Do', d: 20, to: '2027-01-31', cost: 'Free', where: 'Forest Valley and the shopping corridors', note: 'Pokémon 30th-anniversary zones: find all 34 Pokémon in Forest Valley, and finish the Trading Card Game Quiz Rally for a 30th Anniversary postcard. Jewel-only merch (umbrella, plush toys, bottles) from S$9.90 with a qualifying spend.', src: [S.boss, { label: 'Alvinology', url: 'https://alvinology.com/2026/11/24/jewel-changi-airport-welcomes-christmas-with-bts-light-show-pokemon-30th-anniversary-celebrations-and-festive-pop-ups/' }, { label: 'Changi Festive Village', url: 'https://www.changiairport.com/cfv2026' }] },
     { id: 'earlycheckin', p: 'jewel', n: 'Early check-in or bag storage', t: 'Other', d: 15, cost: 'Check-in is free; bag storage S$11 under 10 kg, S$16 over 10 kg, S$19 extra large (per 24 hours)', where: 'Jewel Level 1', note: "For arriving with your bags after checking out. Singapore Airlines lets you check in at Jewel's Early Check-in Lounge 3–24 hours before departure (open 8am–11:59pm daily). Other airlines there include Scoot (3–18 hours), AirAsia and Jetstar (3–12 hours) and Air India (same day, 12–3:30pm). Anyone else can leave bags at Smarte Carte bag storage next to it, open 24 hours. Jewel has no GST refund counter, so keep anything you are claiming GST on in your hand luggage.", src: [{ label: 'Early check-in', url: 'https://www.changiairport.com/en/fly/departure-guide/early-check-in-services.html' }, { label: 'Bag storage', url: 'https://www.changiairport.com/en/airport-guide/facilities-and-services/baggage-storage.html' }] },
     { id: 'jeweltour', p: 'jewel', n: 'Discover Jewel guided tour', t: 'Do', d: 90, fx: '14:00', dates: ['2026-12-19', '2026-12-23'], cost: 'From S$65 (includes Canopy Park entry)', book: 'Not booked', where: 'Meet at the Jewel Concierge, Level 1', note: 'A 1.5-hour walk through the architecture and engineering of Jewel, on Wednesdays and Saturdays at 2pm. Minimum 4 people; no cancellations or refunds.', src: [{ label: 'Pelago', url: 'https://www.pelago.com/en-SG/activity/pt8f3zdw7-discover-changi-jewel-singapore/' }] },
+    { id: 'jewellunch', p: 'jewel', n: 'Lunch at Jewel', t: 'Food', d: 45, where: 'Restaurants and food courts across Jewel', note: 'Eat near Level 2 so the Starbucks BTS flagship (#02-204) is right there afterwards.' },
+    { id: 'split', p: 'jewel', n: 'Split up: Terminal 2 and Terminal 3', t: 'Other', d: 5, fx: '16:30', cost: 'Free', note: 'Friends flying from Terminal 2 walk over the Level 3 link bridge (5–10 min) and check in by about 4:40pm. Everyone on the 8pm flight walks to Terminal 3 over the Level 2 link bridge (5–10 min).' },
     { id: 'pokecenter', p: 'jewel', n: 'Pokémon Center Singapore', t: 'Shop', d: 20, where: '#04-201/202', note: 'Reopened on 1 July 2026 with Singapore-inspired interiors and Singapore-only merch, such as Pokémon Center SINGAPORE strap keychains (S$20) and magnets (S$14).', src: [{ label: 'Pokémon Singapore', url: 'https://asia-press.portal-pokemon.com/press-release/pokemon-center-singapore-to-reopen-on-1-july-with-revitalised-unique-interior/' }] },
     { id: 'souvenirs', p: 'jewel', n: 'Singapore souvenirs and snacks', t: 'Shop', d: 30, where: 'GIFT by Changi Airport (Level 4); Bengawan Solo (#01-228/229); Irvins (B2-248/249/250); Supermama (#02-207); Best of Singapore Brands (Level 1 East)', note: "GIFT by Changi Airport is the airport's own shop, with Changi merch and work by local designers. Bengawan Solo for kueh and cookies, Irvins for salted egg chips, Supermama for Singapore-themed designs.", src: [{ label: 'Changi Airport', url: 'https://nowboarding.changiairport.com/discover-changi/8-singapore-snacks-and-souvenirs-in-changi-airport-and-jewel.html' }] },
     { id: 'giftland', p: 'jewel', n: "Merry Lil' Giftland pop-up", t: 'Shop', d: 15, from: '2026-12-06', to: '2026-12-26', where: 'Level 2, between Tim Ho Wan and Dyson', note: "Precious Thoughts' plush, gifts and blind boxes, including Miffy x Martube's first Singapore appearance.", src: [{ label: 'Alvinology', url: 'https://alvinology.com/2026/11/24/jewel-changi-airport-welcomes-christmas-with-bts-light-show-pokemon-30th-anniversary-celebrations-and-festive-pop-ups/' }] },
@@ -315,9 +317,14 @@ window.TRIP = (() => {
     ] },
     '2026-12-23': { start: '09:00', stops: [
       { p: 'hotel81', th: ['checkout'], d: 30 },
-      { p: 'jewel', th: ['earlycheckin', 'madang', 'welcome', 'vortex', 'forestvalley', 'yu', 'starbucks', 'mahou', 'poke', 'pokecenter', 'souvenirs', 'giftland', 'perks'], d: 360 },
-      { p: 'changi', th: ['checkin', 'gst', 'cfv'], d: 60 },
-      { p: 'changi', th: ['butterfly', 'ishop', 'movie'], d: 30 },
+      { p: 'jewel', th: ['earlycheckin', 'perks', 'yu', 'welcome'], d: 35 },
+      { p: 'jewel', th: ['madang'], d: 90 },
+      { p: 'jewel', th: ['jewellunch', 'starbucks'], d: 60 },
+      { p: 'jewel', th: ['canopy', 'jewelxmas'], d: 60 },
+      { p: 'jewel', th: ['vortex', 'forestvalley', 'poke'], d: 60 },
+      { p: 'jewel', th: ['pokecenter', 'mahou', 'giftland', 'souvenirs', 'split'], d: 65 },
+      { p: 'changi', th: ['checkin', 'cfv', 'slide'], d: 45 },
+      { p: 'changi', th: ['gst', 'butterfly', 'ishop', 'movie'], d: 45 },
       { p: 'changi', th: ['flight'], d: 30 },
     ] },
   };
@@ -476,5 +483,5 @@ window.TRIP = (() => {
   });
   places.forEach((pl) => { if (PH[pl.id]) pl.hrs = PH[pl.id]; });
 
-  return { title: 'Singapore BTS trip', subtitle: '19–23 Dec 2026 · BTS THE CITY ARIRANG', hotel: 'hotel81', days, places, things: T, plan, zones, planRev: '2026-12-15c', imgBase: 'https://upload.wikimedia.org/wikipedia/commons/thumb/' };
+  return { title: 'Singapore BTS trip', subtitle: '19–23 Dec 2026 · BTS THE CITY ARIRANG', hotel: 'hotel81', days, places, things: T, plan, zones, planRev: '2026-12-15d', imgBase: 'https://upload.wikimedia.org/wikipedia/commons/thumb/' };
 })();
