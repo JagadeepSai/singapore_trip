@@ -204,7 +204,8 @@ window.TRIP = (() => {
     { id: 'avengers', p: 'ngeeann', n: 'Avengers: Doomsday pop-up', t: 'Shop', d: 20, to: '2027-01-03', where: 'Ngee Ann City Plaza', src: [S.boss] },
     { id: 'glow', p: 'botanic', n: 'Gardens-A-Glow', t: 'Do', d: 60, op: '19:30', cl: '22:00', from: '2026-12-05', to: '2027-01-03', src: [S.mommy] },
     // HarbourFront & Sentosa
-    { id: 'sentosaexpress', p: 'vivocity', n: 'Themed Sentosa Express', t: 'BTS', d: 15, op: '07:00', cl: '24:00', from: '2026-12-04', to: '2027-01-03', cost: 'S$4 per entry', note: 'Or walk in over the Sentosa Boardwalk from VivoCity to skip the fare.', src: [S.btsx, S.bandwagon] },
+    { id: 'sentosaexpress', p: 'vivocity', n: 'Themed Sentosa Express', t: 'BTS', d: 15, op: '07:00', cl: '24:00', from: '2026-12-04', to: '2027-01-03', cost: 'S$4 per entry', note: 'If the queue for the themed train is long, take the S$1 RWS8 bus from outside VivoCity instead, or walk in over the Sentosa Boardwalk for free. Rides inside Sentosa and back to VivoCity are free.', src: [S.btsx, S.bandwagon] },
+    { id: 'rws8', p: 'vivocity', n: 'RWS8 bus to Resorts World (S$1)', t: 'Other', d: 10, op: '05:15', cl: '23:45', cost: 'S$1 into Sentosa (cash or card, Sentosa entry included); free back to HarbourFront', where: 'Bus stop 14141 outside VivoCity (HarbourFront MRT Exit C); drops you at Resorts World Sentosa, below WEAVE', note: 'Cheaper than the S$4 Sentosa Express and goes straight to Resorts World, for Universal Studios (Sun 20) and the Oceanarium (Mon 21). Buses every 5–10 minutes, about 5:15am–11:45pm. On the island, the Sentosa Express is free (Resorts World to Beach Station), and rides back to HarbourFront are free on both RWS8 and the Sentosa Express.', src: [{ label: 'Land Transport Guru', url: 'https://landtransportguru.net/busrws8/' }, { label: 'Resorts World Sentosa', url: 'https://www.rwsentosa.com/en/about/getting-here/more-ways-to-get-to-rws' }] },
     { id: 'ussday', p: 'uss', n: 'Universal Studios Singapore', t: 'Do', d: 540, cost: 'USS admission', book: 'Not booked', note: 'Eat lunch and dinner inside the park.' },
     { id: 'lightscape', p: 'uss', n: 'Lightscape', t: 'BTS', stamp: true, d: 15, fx: '19:30', from: '2026-12-04', to: '2027-01-03', where: 'Revenge of the Mummy façade, Ancient Egypt Zone', note: 'From 7:30pm nightly, except 21 Dec, when it starts at 8pm for Night Out. Needs a USS ticket.', src: [S.crappy, S.btsx] },
     { id: 'fireworks', p: 'uss', n: 'Lake Hollywood fireworks', t: 'Do', d: 15, fx: '21:00', dates: ['2026-12-16', '2026-12-17', '2026-12-18', '2026-12-19', '2026-12-20', '2026-12-22', '2026-12-23', '2026-12-24', '2026-12-25', '2026-12-26'], note: '9pm nightly 16–26 Dec except 21 Dec, when they are at 11:45pm for Night Out. Over Lake Hollywood; needs a USS ticket.', src: [{ label: 'HYBE notice', url: 'https://weverse.io/bts/notice/40721' }, S.crappy, S.btsx] },
@@ -283,13 +284,14 @@ window.TRIP = (() => {
     ] },
     '2026-12-20': { start: '08:15', stops: [
       { p: 'hotel81', th: ['leave'], d: 5 },
-      { p: 'vivocity', th: ['sentosaexpress'], d: 15 },
+      { p: 'vivocity', th: ['rws8', 'sentosaexpress'], d: 15 },
       { p: 'uss', th: ['ussday', 'lightscape'], d: 640 },
       { p: 'cbb', th: ['dronefree'], d: 15 },
       { p: 'hotel81', th: ['back'], d: 10 },
     ] },
-    '2026-12-21': { start: '09:30', stops: [
+    '2026-12-21': { start: '09:15', stops: [
       { p: 'hotel81', th: ['leave'], d: 5 },
+      { p: 'vivocity', th: ['rws8'], d: 10 },
       { p: 'oceanarium', th: ['oceanariumvisit'], d: 180 },
       { p: 'rwcc', th: ['fanvillage', 'btspopup'], d: 75 },
       { p: 'albatross', th: ['dockside'], d: 15 },
@@ -382,7 +384,7 @@ window.TRIP = (() => {
     chageet2: 'Sat-Wed 07:00-23:00', altitudecoast: 'Sat 11:00-02:00; Sun,Wed 11:00-24:00; Mon-Tue 11:00-22:00', newbahrufood: 'Sat-Sun 09:00-21:00; Mon 12:00-21:00; Tue-Wed 09:00-21:00',
     kaya: 'Sat-Wed 08:00-20:00', spicywife: 'Sat-Sun closed; Mon-Wed 10:45-14:30', starbucks: 'Sat 24h; Sun 00:00-23:00; Mon-Wed 07:30-23:00', yu: 'Sat-Wed 10:00-22:00',
     vortex: 'Sat-Wed 10:00-22:00', forestvalley: 'Sat-Wed 24h', canopy: 'Sat-Sun 10:00-22:00; Mon-Wed 10:00-21:00', ces: 'Sat-Sun 10:00-20:00; Mon-Wed 11:00-20:00',
-    butterfly: 'Sat-Wed 24h', slide: 'Sat-Wed 12:00-22:30', cfv: 'Sat-Wed 24h', movie: 'Sat-Wed 24h', earlycheckin: 'Sat-Wed 08:00-23:59', pokecenter: 'Sat-Wed 10:00-22:00', souvenirs: 'Sat-Wed 10:00-22:00', giftland: 'Sat-Wed 10:00-22:00', fortsiloso: 'Sat-Wed 09:00-22:00', ussday: 'Sat 10:00-18:00; Sun-Wed 10:00-20:00', hpvisit: 'Sat-Wed 11:00-22:00',
+    butterfly: 'Sat-Wed 24h', slide: 'Sat-Wed 12:00-22:30', rws8: 'Sat-Wed 05:15-23:45', cfv: 'Sat-Wed 24h', movie: 'Sat-Wed 24h', earlycheckin: 'Sat-Wed 08:00-23:59', pokecenter: 'Sat-Wed 10:00-22:00', souvenirs: 'Sat-Wed 10:00-22:00', giftland: 'Sat-Wed 10:00-22:00', fortsiloso: 'Sat-Wed 09:00-22:00', ussday: 'Sat 10:00-18:00; Sun-Wed 10:00-20:00', hpvisit: 'Sat-Wed 11:00-22:00',
     skydive: 'Sat-Sun 10:00-21:00; Mon-Wed 11:00-21:00', owa: 'Sat-Wed 08:00-21:00', photoism2: 'Sat-Wed 10:00-22:00', longbar: 'Sat 11:00-23:30; Sun-Wed 11:00-22:30',
     charles: 'Sat-Wed 10:00-22:00', twg: 'Sat-Wed 10:00-22:00', lovebonito: 'Sat-Wed 10:00-22:00', rockfish: 'Sat-Wed 10:00-22:00', yakun: 'Sat-Wed 07:30-22:00', oldchangkee: 'Sat-Sun 10:00-22:00; Mon-Wed 10:00-21:00',
     funanvisit: 'Sat-Wed 11:00-21:30', buddhavisit: 'Sat-Wed 07:00-17:00', maxwelllunch: 'Sat-Wed 08:00-22:00', myeongdinner: 'Sat-Wed 11:00-23:00', merlionvisit: 'Sat-Wed 24h',
@@ -409,7 +411,7 @@ window.TRIP = (() => {
     madang: 'Book the earliest Wed 23 slot you can (it opens at 11am), so you have time for Jewel before check-in.', welcome: 'Morning, right after it opens at 10am, for photos without a queue.', rainvortex: 'Get to Forest Valley 20–30 minutes before 8pm or 9pm for a good spot.',
     earlycheckin: 'As soon as you reach Jewel, so you can explore without your bags.', gst: 'Before you check in a bag holding the items; otherwise after immigration.', ishop: 'Order by 8am on Wed 23 (12 hours before an 8pm flight); collect after immigration.',
     cfv: 'On Wed 23, after you reach T3 and before immigration.', movie: 'While you wait to board, after immigration.', pokecenter: 'Weekday mornings are quietest.', souvenirs: 'Near the end of your Jewel visit, so you carry them less.',
-    giftland: 'Any time it is open; it ends 26 Dec.', jeweltour: 'Only at 2pm on Wed 23 on your trip; it overlaps lunch and Canopy Park, so pick one.', perks: 'At the start of your Jewel visit.',
+    giftland: 'Any time it is open; it ends 26 Dec.', rws8: 'On the way in, from the stop outside VivoCity; going home, board for free at Resorts World.', jeweltour: 'Only at 2pm on Wed 23 on your trip; it overlaps lunch and Canopy Park, so pick one.', perks: 'At the start of your Jewel visit.',
     yu: 'Any time it is open; stocks of the free keychain are limited, so earlier in the day is safer.', starbucks: 'Mornings before the Jewel crowds build up.', mahou: 'Morning on a weekday.', poke: 'Morning on a weekday.',
     ctown: 'Morning for easier browsing, or evening when the lanterns are lit.', lion: 'Come 10 minutes early for a spot near the stage; it is a 5-minute walk from Maxwell.', solstice: 'Afternoon; pick the shows you like from the schedule.', buddhavisit: 'Morning, when it is cooler and calmer. Shoulders and knees covered.',
     maxwelllunch: 'Before 11:45am or after 2pm to skip the lunch rush; some famous stalls close by mid-afternoon or sell out.', spicywife: 'Weekdays before noon; closed on weekends.',
@@ -474,5 +476,5 @@ window.TRIP = (() => {
   });
   places.forEach((pl) => { if (PH[pl.id]) pl.hrs = PH[pl.id]; });
 
-  return { title: 'Singapore BTS trip', subtitle: '19–23 Dec 2026 · BTS THE CITY ARIRANG', hotel: 'hotel81', days, places, things: T, plan, zones, planRev: '2026-12-15b', imgBase: 'https://upload.wikimedia.org/wikipedia/commons/thumb/' };
+  return { title: 'Singapore BTS trip', subtitle: '19–23 Dec 2026 · BTS THE CITY ARIRANG', hotel: 'hotel81', days, places, things: T, plan, zones, planRev: '2026-12-15c', imgBase: 'https://upload.wikimedia.org/wikipedia/commons/thumb/' };
 })();
