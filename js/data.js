@@ -144,8 +144,8 @@ window.TRIP = (() => {
     { id: 'jianbo', p: 'jianbo', n: 'Chwee kueh', t: 'Food', d: 30, where: '#02-05' },
     { id: 'jixiang', p: 'jixiang', n: 'Ang ku kueh', t: 'Food', d: 20, where: '1 Everton Park, #01-33' },
     // Hotel
-    { id: 'dropbags', p: 'hotel81', n: 'Drop bags', t: 'Stay', d: 15 },
-    { id: 'rest', p: 'hotel81', n: 'Check in and rest', t: 'Stay', d: 180 },
+    { id: 'dropbags', p: 'hotel81', n: 'Drop bags', t: 'Stay', d: 15, note: 'Check-in is from 3pm, so ask the front desk to hold your bags until then.' },
+    { id: 'rest', p: 'hotel81', n: 'Check in (from 3pm) and rest', t: 'Stay', d: 180, note: 'Check-in opens at 3pm on 19 Dec.' },
     { id: 'rest2', p: 'hotel81', n: 'Rest, charge phones, pack light for the show', t: 'Stay', d: 75 },
     { id: 'leave', p: 'hotel81', n: 'Leave the hotel', t: 'Stay', d: 5 },
     { id: 'checkout', p: 'hotel81', n: 'Check out', t: 'Stay', d: 30 },
@@ -298,8 +298,9 @@ window.TRIP = (() => {
       { p: 'amara', th: ['amarawall'], d: 15 },
       { p: 'maxwell', th: ['maxwelllunch'], d: 40 },
       { p: 'smithst', th: ['lion'], d: 30 },
-      { p: 'hotel81', th: ['rest'], d: 110 },
-      { p: 'gardens', th: ['cloudforest'], d: 210 },
+      { p: 'smithst', th: ['solstice'], d: 80 },
+      { p: 'hotel81', fx: '15:00', th: ['rest'], d: 75 },
+      { p: 'gardens', th: ['cloudforest'], d: 180 },
       { p: 'rasapura', th: ['rasapura'], d: 50 },
       { p: 'gardens', th: ['borealis', 'supertrees'], d: 45 },
       { p: 'helix', th: ['arired', 'nightride'], d: 30 },
@@ -510,5 +511,5 @@ window.TRIP = (() => {
   });
   places.forEach((pl) => { if (PH[pl.id]) pl.hrs = PH[pl.id]; });
 
-  return { title: 'Singapore BTS trip', subtitle: '19–23 Dec 2026 · BTS THE CITY ARIRANG', hotel: 'hotel81', days, places, things: T, plan, zones, planRev: '2026-12-15g', imgBase: 'https://upload.wikimedia.org/wikipedia/commons/thumb/' };
+  return { title: 'Singapore BTS trip', subtitle: '19–23 Dec 2026 · BTS THE CITY ARIRANG', hotel: 'hotel81', days, places, things: T, plan, zones, planRev: '2026-12-16a', imgBase: 'https://upload.wikimedia.org/wikipedia/commons/thumb/' };
 })();
