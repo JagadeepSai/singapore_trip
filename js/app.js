@@ -50,7 +50,7 @@
   const fresh = () => {
     const plan = clone(D.plan);
     Object.values(plan).forEach((d) => d.stops.forEach((s) => (s.id = uid())));
-    return { v: 1, base: D.planRev, plan, custom: { places: [], things: [] }, edits: {}, ui: { day: D.days[0].id, filter: 'All', zone: 'All', zc: {}, only: true, q: '', view: 'google', travel: 'walking', open: {}, gpart: 0 } };
+    return { v: 1, base: D.planRev, plan, custom: { places: [], things: [] }, edits: {}, ui: { day: D.days[0].id, filter: 'All', zone: 'All', zc: {}, only: true, q: '', view: 'google', travel: 'walking', open: {}, gpart: 0, guide: '', gsec: 'All', gq: '' } };
   };
   let st;
   try { st = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { st = null; }
@@ -249,8 +249,11 @@
   const renderDays = () => {
     $('#days').innerHTML = D.days.map((d) => {
       const c = st.plan[d.id].stops.filter((s) => !isHome(s)).length;
-      return `<button class="day-tab" type="button" data-day="${d.id}" aria-current="${d.id === st.ui.day}">${esc(d.short)}<small>${c} stop${c === 1 ? '' : 's'}</small><span class="tabdrop" data-day="${d.id}"></span></button>`;
-    }).join('');
+      return `<button class="day-tab" type="button" data-day="${d.id}" aria-current="${!st.ui.guide && d.id === st.ui.day}">${esc(d.short)}<small>${c} stop${c === 1 ? '' : 's'}</small><span class="tabdrop" data-day="${d.id}"></span></button>`;
+    }).join('') + (G.length ? '<span class="tab-sep" aria-hidden="true"></span>' + G.map((g) =>
+      `<button class="day-tab guide-tab" type="button" data-guide="${g.id}" aria-current="${st.ui.guide === g.id}">${esc(g.label)}<small>${g.n} ${({ book: 'items', events: 'events', stamps: 'stops', routes: 'links' })[g.id] || 'tips'}</small></button>`).join('') : '');
+    const cur = $('#days [aria-current="true"]'), dz = $('#days');
+    if (cur && dz.scrollWidth > dz.clientWidth) dz.scrollLeft = Math.max(0, cur.offsetLeft - dz.offsetLeft - 40);
     $$('#days .tabdrop').forEach((zone) => {
       Sortable.create(zone, {
         group: { name: 'plan', pull: false, put: true },
@@ -269,6 +272,78 @@
       tab.addEventListener('drop', () => tab.classList.remove('drop-hover'));
     });
   };
+
+  /* ---------------- guide tabs ---------------- */
+  const G = (window.GUIDE && window.GUIDE.tabs) || [];
+  const guideTab = () => G.find((g) => g.id === st.ui.guide);
+  const gVal = (v) => (v && typeof v === 'object' && v.l)
+    ? v.l.map(([l, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)}</a>`).join(', ')
+    : esc(v).replace(/\n/g, '<br>');
+  const ST_CLS = { 'Not booked': 'warn', Booked: 'ok', Maybe: 'acc', Skip: 'plain' };
+  const gCard = (it) => {
+    const tags = [];
+    if (it.st) tags.push(`<span class="tag ${ST_CLS[it.st] || 'plain'}">${esc(it.st)}</span>`);
+    if (it.g) tags.push(`<span class="tag acc">${svg('clock')}${esc(it.g)}</span>`);
+    const f = it.f.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${gVal(v)}</dd></div>`).join('');
+    const src = it.s && it.s.length ? `<p class="g-src">Sources: ${it.s.map(([l, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)}</a>`).join(', ')}</p>` : '';
+    return `<article class="g-card"><div class="g-ct"><h3>${esc(it.t)}</h3>${tags.length ? `<div class="g-tags">${tags.join('')}</div>` : ''}</div>${f ? `<dl class="g-dl">${f}</dl>` : ''}${src}</article>`;
+  };
+  const gMatch = (it, q) => !q || JSON.stringify(it).toLowerCase().includes(q);
+  const renderGuideBody = () => {
+    const g = guideTab(); if (!g) return;
+    const q = (st.ui.gq || '').trim().toLowerCase();
+    let total = 0;
+    const html = g.sections.filter((sec) => st.ui.gsec === 'All' || sec.name === st.ui.gsec).map((sec) => {
+      const items = sec.items.filter((it) => gMatch(it, q) || (q && sec.name.toLowerCase().includes(q)));
+      if (!items.length) return '';
+      total += items.length;
+      return `<section class="g-sec${sec.name === 'Optimum plan' ? ' g-hi' : ''}"><h2>${esc(sec.name)} <span class="n">${items.length}</span></h2>${sec.note ? `<p class="muted g-note">${esc(sec.note)}</p>` : ''}<div class="g-grid">${items.map(gCard).join('')}</div></section>`;
+    }).join('');
+    $('#gBody').innerHTML = html || `<p class="muted g-empty">Nothing matches “${esc(st.ui.gq)}”.</p>`;
+    $('#gCount').textContent = q ? `${total} match${total === 1 ? '' : 'es'}` : '';
+  };
+  const renderGuide = () => {
+    const g = guideTab(), on = !!g;
+    document.body.classList.toggle('guide-mode', on);
+    $('#guide').hidden = !on;
+    if (!on) return;
+    if (st.ui.gsec !== 'All' && !g.sections.some((x) => x.name === st.ui.gsec)) st.ui.gsec = 'All';
+    const chips = ['All'].concat(g.sections.map((x) => x.name)).map((n) => {
+      const c = n === 'All' ? g.n : g.sections.find((x) => x.name === n).items.length;
+      return `<button type="button" class="chip-btn" data-gsec="${esc(n)}" aria-pressed="${st.ui.gsec === n}">${esc(n)} <span class="n">${c}</span></button>`;
+    }).join('');
+    $('#guide').innerHTML = `<div class="g-wrap">
+      <header class="g-head"><div class="g-ttl"><h1 id="gTitle">${esc(g.title)}</h1>${g.intro.map((x) => `<p class="muted">${esc(x)}</p>`).join('')}</div>
+      <div class="g-tools"><label class="search g-search">${svg('search', '', 19)}<input id="gq" type="search" placeholder="Search this tab" aria-label="Search this tab" autocomplete="off" value="${esc(st.ui.gq || '')}"></label><span class="muted small" id="gCount" aria-live="polite"></span></div></header>
+      <div class="chips g-chips" role="group" aria-label="Sections">${chips}</div>
+      <div id="gBody"></div>
+      <p class="muted small g-foot">Also in the <a href="sheet.html">trip spreadsheet</a>. Prices and dates change, so check the source before you pay.</p></div>`;
+    $('#gq').addEventListener('input', (e) => { st.ui.gq = e.target.value; renderGuideBody(); });
+    renderGuideBody();
+  };
+  const openGuide = (id) => {
+    if (st.ui.guide !== id) { st.ui.gsec = 'All'; st.ui.gq = ''; }
+    st.ui.guide = id; save();
+    try { history.replaceState(null, '', '#' + id); } catch (e) { /* file: */ }
+    renderDays(); renderGuide(); window.scrollTo({ top: 0 });
+  };
+  const closeGuide = () => {
+    if (!st.ui.guide) return;
+    st.ui.guide = '';
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* file: */ }
+    renderGuide();
+    setTimeout(() => { if (map) map.invalidateSize(); }, 60);
+  };
+  {
+    const h = location.hash.replace('#', '');
+    if (h && G.some((g) => g.id === h)) { st.ui.guide = h; st.ui.gsec = 'All'; st.ui.gq = ''; }
+    else if (st.ui.guide && !G.some((g) => g.id === st.ui.guide)) st.ui.guide = '';
+  }
+
+  window.addEventListener('hashchange', () => {
+    const h = location.hash.replace('#', '');
+    if (h && G.some((g) => g.id === h) && st.ui.guide !== h) openGuide(h);
+  });
 
   /* ---------------- rendering: library ---------------- */
   const plannedOn = () => {
@@ -597,6 +672,7 @@
   /* ---------------- render all ---------------- */
   const render = (opts = {}) => {
     renderDays();
+    renderGuide();
     renderLib();
     renderPlan();
     renderMap(opts.fit !== false);
@@ -1034,8 +1110,12 @@
   };
   document.addEventListener('click', (e) => {
     const tg = e.target;
+    const gBtn = tg.closest('[data-guide]');
+    if (gBtn) { openGuide(gBtn.dataset.guide); return; }
+    const gsb = tg.closest('[data-gsec]');
+    if (gsb) { st.ui.gsec = gsb.dataset.gsec; save(); $$('#guide [data-gsec]').forEach((b) => b.setAttribute('aria-pressed', String(b === gsb))); renderGuideBody(); return; }
     const dayBtn = tg.closest('.day-tab');
-    if (dayBtn) { st.ui.day = dayBtn.dataset.day; st.ui.gpart = 0; save(); render(); return; }
+    if (dayBtn) { const was = !!st.ui.guide; closeGuide(); st.ui.day = dayBtn.dataset.day; st.ui.gpart = 0; save(); render({ fit: true }); if (was) window.scrollTo({ top: 0 }); return; }
     const gpb = tg.closest('[data-gpart]'); if (gpb) { st.ui.gpart = +gpb.dataset.gpart; save(); renderGLinks(); return; }
     const f = tg.closest('[data-f]'); if (f) { st.ui.filter = f.dataset.f; save(); renderLib(); return; }
     const zfb = tg.closest('[data-zf]'); if (zfb) { st.ui.zone = zfb.dataset.zf; save(); renderLib(); return; }
@@ -1111,6 +1191,11 @@
     };
     $('#updKeep').onclick = () => { st.base = D.planRev; save(); $('#updBar').hidden = true; };
   }
+
+  /* header height for sticky offsets (the header is only sticky on wide screens) */
+  const setTopH = () => { const t = $('.top'); const sticky = getComputedStyle(t).position === 'sticky'; document.documentElement.style.setProperty('--toph', sticky ? t.offsetHeight + 'px' : '0px'); };
+  setTopH();
+  if (window.ResizeObserver) new ResizeObserver(setTopH).observe($('.top')); else window.addEventListener('resize', setTopH);
 
   /* ---------------- start ---------------- */
   initMap();
