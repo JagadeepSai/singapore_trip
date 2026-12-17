@@ -60,6 +60,7 @@ window.TRIP = (() => {
     wisma: ['Wisma Atria', 'Orchard', 1.30371, 103.83326, 'Shop', 'Wisma Atria, Singapore'],
     ngeeann: ['Ngee Ann City', 'Orchard', 1.30256, 103.83457, 'Shop', 'Ngee Ann City, Singapore'],
     luckyplaza: ['Lucky Plaza (thrift shops)', 'Orchard', 1.30428, 103.83400, 'Shop', 'Lucky Plaza, 304 Orchard Road, Singapore'],
+    plazasing: ['Plaza Singapura', 'Dhoby Ghaut', 1.30065, 103.84528, 'Shop', 'Plaza Singapura, Singapore'],
     somerset313: ['313@somerset', 'Orchard', 1.30110, 103.83850, 'Shop', '313@somerset, Singapore'],
     hilton: ['Hilton Singapore Orchard (3D light show)', 'Orchard', 1.30205, 103.83585, 'Places', 'Hilton Singapore Orchard'],
     botanic: ['Singapore Botanic Gardens', 'Tanglin', 1.31384, 103.81591, 'Places', 'Singapore Botanic Gardens'],
@@ -268,7 +269,11 @@ window.TRIP = (() => {
     { id: 'uniqlooc', p: 'orchardcentral', n: 'UNIQLO Orchard Central global flagship', t: 'Shop', d: 20, op: '11:00', cl: '22:00', where: '#01-01 Orchard Central', note: 'Take your GST refund in the store with a designated foreign Mastercard and UNIQLO adds 30% of the refunded GST (1 Oct 2026 – 31 Mar 2027). A GST refund needs at least S$100 spent in one shop.', src: [{ label: 'Zagdim', url: 'https://zagdim.com/en/?p=8937' }, { label: 'Time Out', url: 'https://www.timeout.com/singapore/shopping/uniqlo-orchard-central' }] },
     { id: 'refash', p: 'orchardgateway', n: "REFASH (pre-loved women's fashion)", t: 'Shop', d: 15, cost: 'Up to 90% off retail', where: 'orchardgateway; also The Centrepoint #02-45/46 (10am–10pm, S$5.90 sale section) on the way to Dhoby Ghaut, and Chinatown Point near the hotel', note: "Singapore's biggest thrift chain: Zara, Love Bonito, H&M and local labels.", src: [{ label: 'DiveDeals', url: 'https://divedeals.sg/brands/Refash' }, { label: 'SingMalls', url: 'https://singmalls.app/en/malls/the-centre-point/merchants/the-centre-point-refash' }] },
     { id: 'fr313', p: 'somerset313', n: 'Lunch at Food Republic, 313@somerset', t: 'Food', d: 40, op: '10:00', cl: '21:00', cost: 'Food-court prices', where: 'Level 5, #05-01 to 03', note: 'About 30 stalls and 1,000 seats, right above Somerset MRT.', src: [{ label: 'Food Republic', url: 'https://foodrepublic.com.sg/concepts-stores/food-republic-313-somerset' }] },
-    { id: 'shoptips', p: 'anywhere', n: 'Shopping: sales, GST refund & thrift', t: 'Other', d: 0, note: "The big sale days (11.11, Black Friday, 12.12) are over, and Zara, COS and most end-of-season sales start around 26 Dec, after you fly home, so buy what you like now. GST refund: spend at least S$100 (including GST) in one participating shop (up to 3 same-day receipts from that shop), then claim at the eTRS kiosks at Changi before you fly, with those items in your hand luggage. Overseas Mastercard deals: ION Orchard S$40 vouchers for S$400 (to 27 Dec), Takashimaya up to 15% off at participating specialty stores, and the Orchard Road Tourist Pass for S$1,000 spent. The full thrift list and deals are in the spreadsheet's Shopping & thrift tab.", src: [{ label: 'IRAS', url: 'https://www.iras.gov.sg/taxes/goods-services-tax-%28gst%29/consumers/tourist-refund-scheme' }, { label: 'ShopBack', url: 'https://www.shopback.sg/blog/fashion/zara-uniqlo-cos-singapore' }, { label: 'Orchard Road', url: 'https://orchardroad.org' }] },
+    { id: 'donki', p: 'orchardcentral', n: 'Don Don Donki (open 24 hours)', t: 'Shop', d: 20, where: 'Orchard Central B1–B2; also Jewel #B1-224 (9am–11pm)', note: 'Japanese snacks, cosmetics, gachapon machines and cheap gifts.', src: [{ label: 'Time Out', url: 'https://www.timeout.com/singapore/shopping/don-don-donki' }] },
+    { id: 'capitagift', p: 'hawkersst', n: 'CapitaLand tourist gift (Kallang Wave Mall)', t: 'Shop', d: 10, cost: 'Free S$10 eCapitaVoucher', where: 'Kallang Wave Mall concierge, Level 1', note: 'Sign up for CapitaStar for a S$10 eCapitaVoucher welcome gift. With a Mastercard, spend S$200 the same day across participating CapitaLand malls (Kallang Wave, Plaza Singapura, Funan, Bugis Junction, Raffles City and more) for a S$20 eCapitaVoucher, and S$300 more for another S$35.', src: [{ label: 'The Kallang', url: 'https://www.thekallang.com.sg/shop-dine/campaigns/tourist-privileges' }] },
+    { id: 'houseofkpop', p: 'plazasing', n: 'House of K-Pop (albums, lightsticks, merch)', t: 'Shop', d: 20, where: '#03-74/75 Plaza Singapura, above Dhoby Ghaut MRT', note: 'Optional on Tue 22: Plaza Singapura sits on Dhoby Ghaut MRT, between Somerset and the National Museum.', src: [{ label: 'Her World', url: 'https://www.herworld.com/life/where-to-buy-bts-merchandise-singapore' }] },
+    { id: 'pokepwp', p: 'jewel', n: 'Changi & Jewel Pokémon purchase-with-purchase', t: 'Shop', d: 0, from: '2026-11-03', to: '2027-01-03', note: 'Spend S$60 in one receipt at Changi, Jewel or iShopChangi to buy Pokémon 30th Anniversary premiums from S$9.90, plus up to S$55 in shopping vouchers. S$100 in one receipt gets a go at the Pokémon Memory Challenge. Needs a free Changi Rewards account.', src: [{ label: 'Changi Airport', url: 'https://www.changiairport.com/en/happenings/promotions/purchase-with-purchase-pokemon-premiums.html' }] },
+    { id: 'shoptips', p: 'anywhere', n: 'Shopping: tourist rewards, sales & GST refund', t: 'Other', d: 0, note: "Tourist rewards (overseas Mastercard): S$40 vouchers for S$400 spent at one of 9 Orchard malls (to 27 Dec); up to 30% more GST refund at Paragon, Takashimaya and Wisma Atria; CapitaLand malls give a S$10 welcome voucher plus S$20 for S$200; Changi and Jewel give Pokémon premiums for S$60. On during your trip: Beauty Fiesta (17–20 Dec, Singapore EXPO, up to 90% off), Challenger tech sale (14–27 Dec), Bricks World LEGO 20% off. Already over: the 12.12 beauty sales; Zara and COS sales start after you fly home. GST refund: spend at least S$100 (including GST) in one participating shop (up to 3 same-day receipts), claim at the eTRS kiosks at Changi with the items in your hand luggage. BTS merch: concert booths, Nike x BTS ARIRANG, House of K-Pop (Plaza Singapura). The full list is in the spreadsheet's Shopping & thrift tab.", src: [{ label: 'orchardroad.org', url: 'https://orchardroad.org' }, { label: 'IRAS', url: 'https://www.iras.gov.sg/taxes/goods-services-tax-%28gst%29/consumers/tourist-refund-scheme' }, { label: 'TheSmartLocal', url: 'https://thesmartlocal.com/read/deals-this-week-singapore/' }] },
     { id: 'fehotelstamps', p: 'outpost', n: 'Far East Hotels Christmas postcard stamp rally', t: 'Do', d: 40, to: '2027-01-03', cost: 'Free', where: 'The Outpost, Village Hotel Sentosa, Oasia Resort Sentosa and The Barracks Hotel', note: 'Collect a stamp at each of the four hotels near Siloso Beach; together they build one Christmas picture on a postcard. No hotel stay needed.', src: [{ label: 'TheSmartLocal', url: 'https://thesmartlocal.com/read/christmas-stamp-rally/' }] },
     // Islandwide & tips (no fixed place)
     { id: 'stamprally', p: 'anywhere', n: 'Weverse stamp rally', t: 'BTS', d: 0, from: '2026-12-01', to: '2026-12-31', note: '14 missions, marked ★ here: Jewel Welcome Experience, Supertrees, Kallang Feel Alive Zone, New Bahru, Dance Mirror, Fan Village, Sentosa photo points, Art Trail (no ticket needed for the stamp), Mandai East Plaza, Orchard Central Holiday Escape, USS Lightscape, Zouk Party in the City, and two at ARMY MADANG (the Samsung Galaxy and Visa booths). Complete 5 or more for the SINGAPORE Special Badge. Use the Stamp Rally filter on the Weverse Go map.', src: [{ label: 'Stamp rally notice', url: 'https://weverse.io/bts/notice/41311' }, { label: 'HYBE notice', url: 'https://weverse.io/bts/notice/40721' }, S.purply2, S.crappy] },
@@ -344,12 +349,12 @@ window.TRIP = (() => {
       { p: 'ion', th: ['ionperks', 'charles', 'lovebonito', 'twg', 'rockfish'], d: 70 },
       { p: 'luckyplaza', th: ['luckythrift'], d: 25 },
       { p: 'somerset313', th: ['secondstreet'], d: 45 },
-      { p: 'orchardcentral', th: ['escape', 'uniqlooc'], d: 35 },
+      { p: 'orchardcentral', th: ['escape', 'uniqlooc', 'donki'], d: 35 },
       { p: 'orchardgateway', th: ['chageeog', 'refash'], d: 15 },
       { p: 'somerset313', th: ['fr313'], d: 40 },
       { p: 'museum', th: ['dancemirror'], d: 30 },
       { p: 'kallang', th: ['lockers', 'feelalive'], d: 70 },
-      { p: 'hawkersst', th: ['hawkersst'], d: 45 },
+      { p: 'hawkersst', th: ['hawkersst', 'capitagift'], d: 45 },
       { p: 'kallang', th: ['sphere'], d: 90 },
       { p: 'stadium', th: ['concert'], d: 180 },
       { p: 'hotel81', th: ['back'], d: 10 },
@@ -358,7 +363,7 @@ window.TRIP = (() => {
       { p: 'hotel81', th: ['checkout'], d: 30 },
       { p: 'jewel', th: ['earlycheckin', 'perks', 'yu', 'welcome'], d: 35 },
       { p: 'jewel', th: ['madang'], d: 90 },
-      { p: 'jewel', th: ['jewellunch', 'starbucks'], d: 60 },
+      { p: 'jewel', th: ['jewellunch', 'starbucks', 'pokepwp'], d: 60 },
       { p: 'jewel', th: ['canopy', 'jewelxmas'], d: 60 },
       { p: 'jewel', th: ['vortex', 'forestvalley', 'poke'], d: 60 },
       { p: 'jewel', th: ['pokecenter', 'mahou', 'giftland', 'souvenirs', 'split'], d: 125 },
@@ -376,7 +381,7 @@ window.TRIP = (() => {
     { id: 'civic', name: 'Civic District, Clarke Quay & Bugis', icon: '🏛️', places: ['gallery', 'museum', 'acm', 'chijmes', 'raffleshotel', 'fairmont', 'funan', 'cqcentral', 'zouk', 'mett', 'newbahru', 'parkview', 'citysquare', 'heapseng'] },
     { id: 'sentosa', name: 'Sentosa & HarbourFront', icon: '🎢', places: ['vivocity', 'uss', 'oceanarium', 'rwcc', 'feastweave', 'albatross', 'hpvisions', 'luge', 'sentosaline', 'siloso', 'sensoryscape', 'cbb', 'palawan', 'altitudex', 'outpost'] },
     { id: 'kallang', name: 'Kallang (concert) & the east', icon: '🏟️', places: ['kallang', 'stadium', 'hawkersst', 'kfc', 'oldairport', 'nb', 'expo'] },
-    { id: 'orchard', name: 'Orchard Road', icon: '🛍️', places: ['ion', 'wisma', 'ngeeann', 'luckyplaza', 'hilton', 'somerset313', 'orchardcentral', 'orchardgateway', 'scape', 'botanic', 'adam'] },
+    { id: 'orchard', name: 'Orchard Road', icon: '🛍️', places: ['ion', 'wisma', 'ngeeann', 'luckyplaza', 'hilton', 'somerset313', 'orchardcentral', 'orchardgateway', 'plazasing', 'scape', 'botanic', 'adam'] },
     { id: 'further', name: 'Further out', icon: '🌿', places: ['mandai', 'exploria', 'prata', 'kek', 'clementi', 'laiheng'] },
     { id: 'anywhere', name: 'Islandwide & tips', icon: '📍', places: ['anywhere'] },
   ];
@@ -419,7 +424,7 @@ window.TRIP = (() => {
     jewel: 'Sat-Wed 24h', changi: 'Sat-Wed 24h', changi2: 'Sat-Wed 24h', buddha: 'Sat-Wed 07:00-17:00', maxwell: 'Sat-Wed 08:00-22:00', amoy: 'Sat,Mon-Wed 06:30-21:00; Sun 06:30-18:00',
     myeong: 'Sat-Wed 11:00-23:00', gardens: 'Sat-Wed 05:00-02:00', helix: 'Sat-Wed 24h', merlion: 'Sat-Wed 24h', laupasat: 'Sat-Wed 24h', rafflespark: 'Sat-Wed 24h', acm: 'Sat-Wed 10:00-19:00',
     gallery: 'Sat-Wed 10:00-19:00', museum: 'Sat-Wed 10:00-19:00', raffleshotel: 'Sat 11:00-23:30; Sun-Wed 11:00-22:30', funan: 'Sat-Wed 11:00-21:30', cqcentral: 'Sat-Wed 11:00-22:00',
-    zouk: 'Sat,Wed 22:00-04:00; Sun-Tue closed', newbahru: 'Sat 09:00-20:00; Sun-Wed 09:00-19:00', citysquare: 'Sat-Wed 10:00-22:00', scape: 'Sat-Wed 10:00-22:00', orchardcentral: 'Sat-Wed 11:00-22:00', luckyplaza: 'Sat-Wed 09:00-21:00', somerset313: 'Sat-Wed 10:00-22:00',
+    zouk: 'Sat,Wed 22:00-04:00; Sun-Tue closed', newbahru: 'Sat 09:00-20:00; Sun-Wed 09:00-19:00', citysquare: 'Sat-Wed 10:00-22:00', scape: 'Sat-Wed 10:00-22:00', orchardcentral: 'Sat-Wed 11:00-22:00', luckyplaza: 'Sat-Wed 09:00-21:00', somerset313: 'Sat-Wed 10:00-22:00', plazasing: 'Sat-Wed 10:00-22:00',
     orchardgateway: 'Sat-Wed 10:30-22:30', ion: 'Sat-Wed 10:00-22:00', wisma: 'Sat-Wed 10:00-22:00', ngeeann: 'Sat-Wed 10:00-21:30', botanic: 'Sat-Wed 05:00-24:00', vivocity: 'Sat-Wed 10:00-22:00',
     uss: 'Sat 10:00-18:00; Sun-Wed 10:00-20:00', hpvisions: 'Sat-Wed 11:00-22:00', siloso: 'Sat-Wed 09:00-22:00', cbb: 'Sat-Wed 11:00-21:00', altitudex: 'Sat-Sun 10:00-21:00; Mon-Wed 11:00-21:00',
     exploria: 'Sat-Sun 11:00-21:00; Mon-Wed 12:00-20:00', nb: 'Sat-Wed 11:00-21:00', heapseng: 'Sat-Wed 05:00-16:00', oldairport: 'Sat-Wed 06:00-22:30', prata: 'Sat 07:00-04:00; Sun-Wed 07:00-02:00',
@@ -524,5 +529,5 @@ window.TRIP = (() => {
   });
   places.forEach((pl) => { if (PH[pl.id]) pl.hrs = PH[pl.id]; });
 
-  return { title: 'Singapore BTS trip', subtitle: '19–23 Dec 2026 · BTS THE CITY ARIRANG', hotel: 'hotel81', days, places, things: T, plan, zones, planRev: '2026-12-17a', imgBase: 'https://upload.wikimedia.org/wikipedia/commons/thumb/' };
+  return { title: 'Singapore BTS trip', subtitle: '19–23 Dec 2026 · BTS THE CITY ARIRANG', hotel: 'hotel81', days, places, things: T, plan, zones, planRev: '2026-12-17b', imgBase: 'https://upload.wikimedia.org/wikipedia/commons/thumb/' };
 })();
